@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 import { API_URL, mediaUrl } from "../../../lib/api";
-import { HERO_CONTENT } from "../../../data/home-data";
+import { useSiteContent } from "@/lib/siteContent";
+import { SmartLink } from "@/components/oms/SmartLink";
 import heroImg from "@/assets/oms/hero-cover.webp";
 
 type LiveEvent = { id: string; name: string; location?: string };
 
 export function Hero() {
+  const { hero } = useSiteContent();
   const [adminMedia, setAdminMedia] = useState<string | null>(null);
   const [live, setLive] = useState<LiveEvent | null>(null);
   const bg = useRef<HTMLDivElement | null>(null);
@@ -42,7 +44,7 @@ export function Hero() {
 
   const src = adminMedia ? mediaUrl(adminMedia) : heroImg;
   const isVideo = /\.(mp4|webm|ogg)$/i.test(src);
-  const words = HERO_CONTENT.title.split(" ");
+  const words = hero.title.split(" ");
   const mid = Math.ceil(words.length / 2);
   const lines = [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
   const lastWord = lines[1].split(" ").pop()!;
@@ -63,7 +65,7 @@ export function Hero() {
 
       <div className="mx-auto grid w-full max-w-[1320px] items-end gap-10 px-6 sm:px-10 lg:grid-cols-[1fr_auto]">
         <div>
-          <span className="eyebrow animate-fade-up">{HERO_CONTENT.subtitle}</span>
+          <span className="eyebrow animate-fade-up">{hero.eyebrow}</span>
 
           <h1 className="mt-6 font-display font-light leading-[0.9] tracking-[-0.03em] text-cream text-[clamp(2.9rem,8.4vw,8.6rem)]">
             <span className="block animate-fade-up whitespace-nowrap [animation-delay:120ms]">{lines[0]}</span>
@@ -75,19 +77,19 @@ export function Hero() {
           </h1>
 
           <p className="mt-8 max-w-xl animate-fade-up text-lg font-light leading-relaxed text-cream/85 [animation-delay:420ms] sm:text-2xl">
-            {HERO_CONTENT.description}
+            {hero.description}
           </p>
 
           <div className="mt-10 flex animate-fade-up flex-wrap items-center gap-4 [animation-delay:560ms]">
-            <Link to={HERO_CONTENT.primaryCTA.href} className="cta cta-gold">
+            <SmartLink to={hero.primaryHref} className="cta cta-gold">
               <span className="live-dot h-2 w-2 rounded-full bg-live" aria-hidden />
-              {HERO_CONTENT.primaryCTA.label}
+              {hero.primaryLabel}
               <span className="cta-dot"><ArrowRight className="h-5 w-5" /></span>
-            </Link>
-            <a href={HERO_CONTENT.secondaryCTA.href} className="cta cta-ghost">
-              {HERO_CONTENT.secondaryCTA.label}
+            </SmartLink>
+            <SmartLink to={hero.secondaryHref} className="cta cta-ghost">
+              {hero.secondaryLabel}
               <span className="cta-dot"><ArrowUpRight className="h-5 w-5" /></span>
-            </a>
+            </SmartLink>
           </div>
         </div>
 

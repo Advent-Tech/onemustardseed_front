@@ -1,16 +1,18 @@
 import { Facebook, Instagram, Youtube, Mail } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { useSiteContent } from "@/lib/siteContent";
 import logoImg from "@/assets/one_mustard_seed_logo_transparent_highres.png";
 
 const COLS = [
-  { title: "Watch", items: [{label: "Movies", to: "/films"}, {label: "Kids Bible Flix", to: "/kids"}, {label: "Week of Prayer Online", to: "/prayer"}] },
+  { title: "Watch", items: [{label: "Movies", to: "/films"}, {label: "Kids Bible Flix", to: "/kids"}, {label: "Video Library", to: "/videos"}, {label: "Week of Prayer Online", to: "/prayer"}] },
   { title: "Listen", items: [{label: "Podcast", to: "/podcast"}, {label: "Music", to: "/music"}] },
   { title: "Engage", items: [{label: "Events", to: "/events"}, {label: "Newsletter", to: "/newsletter"}, {label: "Store", to: "/shop"}, {label: "Support", to: "/support"}] },
   { title: "About", items: [{label: "Mission", to: "/mission"}, {label: "Team", to: "/team"}, {label: "Contact", to: "/contact"}] },
 ];
 
 export function SiteFooter() {
+  const { social } = useSiteContent();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
@@ -37,8 +39,13 @@ export function SiteFooter() {
               Helping kids know God through Bible-based media, music, live events, and resources for families, churches, and schools.
             </p>
             <div className="mt-6 flex gap-3">
-              {[Facebook, Instagram, Youtube, Mail].map((Icon, i) => (
-                <a key={i} href="#" aria-label={["Facebook", "Instagram", "YouTube", "Email"][i]} className="grid h-11 w-11 place-items-center rounded-full border border-cream/15 hover:border-gold hover:text-gold transition">
+              {[
+                { Icon: Facebook, label: "Facebook", href: social.facebook },
+                { Icon: Instagram, label: "Instagram", href: social.instagram },
+                { Icon: Youtube, label: "YouTube", href: social.youtube },
+                { Icon: Mail, label: "Email", href: social.email ? (social.email.includes("@") && !social.email.startsWith("mailto:") ? `mailto:${social.email}` : social.email) : "" },
+              ].filter((x) => x.href).map(({ Icon, label, href }) => (
+                <a key={label} href={href} aria-label={label} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="grid h-11 w-11 place-items-center rounded-full border border-cream/15 hover:border-gold hover:text-gold transition">
                   <Icon className="h-4 w-4" />
                 </a>
               ))}

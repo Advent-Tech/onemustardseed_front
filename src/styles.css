@@ -472,3 +472,24 @@ body::after {
 .animate-spin-slow { animation: spin-slow 22s linear infinite; }
 
 @media (prefers-reduced-motion: reduce) { .animate-spin-slow { animation: none; } }
+
+
+/* ───────────────────────── Admin panel: a light work surface ───────────────────────── */
+.theme-admin {
+  color-scheme: light;
+  --background: oklch(0.975 0.012 90);
+  --foreground: oklch(0.27 0.05 152);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.27 0.05 152);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.27 0.05 152);
+  --muted: oklch(0.945 0.015 90);
+  --muted-foreground: oklch(0.45 0.035 150);
+  --secondary: oklch(0.94 0.02 95);
+  --secondary-foreground: oklch(0.27 0.05 152);
+  --border: oklch(0.88 0.02 100);
+  --input: oklch(0.88 0.02 100);
+  background-color: var(--background);
+  color: var(--foreground);
+}
+.theme-admin h1, .theme-admin h2, .theme-admin h3 { letter-spacing: 0; line-height: 1.2; }

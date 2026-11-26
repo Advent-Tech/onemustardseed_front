@@ -2,18 +2,15 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight, Heart } from "lucide-react";
 import givingBg from "@/assets/oms/giving-gradient.webp";
 import { Reveal, CountUp } from "./Reveal";
+import { useSiteContent } from "@/lib/siteContent";
 
-const STATS = [
-  { to: 20, suffix: "+", label: "Original series" },
-  { to: 1, suffix: "M+", label: "Lives reached" },
-  { to: 100, suffix: "+", label: "Countries" },
-];
 
 /**
  * Giving section — shared across pages (client asked for the gradient
  * background on every giving section). All three buttons go to /support.
  */
 export function GivingBanner({ compact = false, showStats = true }: { compact?: boolean; showStats?: boolean }) {
+  const STATS = useSiteContent().giving.stats;
   return (
     <section id="support" className="relative px-4 py-14 sm:px-6 sm:py-20">
       <Reveal from="scale" className="mx-auto max-w-[1440px]">

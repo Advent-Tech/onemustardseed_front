@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AnnouncementBar } from "@/components/oms/AnnouncementBar";
 import { Link, useLocation } from "@tanstack/react-router";
 import { Search, User, Menu, X, ShoppingBag, ChevronDown } from "lucide-react";
 import logoImg from "@/assets/one_mustard_seed_logo_transparent_highres.png";
@@ -9,6 +10,7 @@ const NAV_GROUPS = [
     links: [
       { label: "Movies", href: "/films" },
       { label: "KidsBibleFlix", href: "/kids" },
+      { label: "Video Library", href: "/videos" },
       { label: "Week of Prayer Online", href: "/prayer" },
     ]
   },
@@ -78,6 +80,7 @@ export function SiteHeader() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <AnnouncementBar />
       <div
         className={`mx-auto flex h-16 max-w-[1320px] items-center justify-between rounded-full px-3 pl-3 pr-3 transition-all duration-500 sm:h-[4.5rem] sm:pl-4 sm:pr-4 ${
           !isHome || scrolled

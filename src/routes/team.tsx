@@ -5,59 +5,9 @@ import { Mail, ArrowRight, Star } from "lucide-react";
 import { PageHero } from "@/components/oms/PageHero";
 import { Reveal } from "@/components/oms/Reveal";
 import { GivingBanner } from "@/components/oms/GivingBanner";
-import rich from "@/assets/oms/team-rich.webp";
-import leo from "@/assets/oms/team-leo.webp";
-import jim from "@/assets/oms/team-jim.webp";
-import alex from "@/assets/oms/team-alex.webp";
-import angelisse from "@/assets/oms/team-angelisse.webp";
+import { useSiteContent } from "@/lib/siteContent";
 
-const LEADERSHIP = [
-  {
-    name: "Rich Aguilera",
-    role: "President/Creative Director",
-    tagline: "Creative & Visionary",
-    bio: "Rich Aguilera is a Christian speaker, producer, writer, and explorer known worldwide as “The Mud Guy.” As founder of One Mustard Seed, he creates live shows, media, books, and resources that help families discover God through nature, science, and adventure.",
-    img: rich,
-    color: "from-forest-deep to-forest",
-    socials: { mail: "mailto:rich@onemustardseed.com" },
-  },
-  {
-    name: "Leo Aguilera",
-    role: "Marketing/Operations",
-    tagline: "Leadership & Organization",
-    bio: "Leo Aguilera leads marketing, operations, partnerships, and national tours for One Mustard Seed. With experience in large-scale events and faith-based media projects, he helps organize productions, strengthen outreach, and keep the mission moving forward with creativity and precision.",
-    img: leo,
-    color: "from-forest to-sky",
-    socials: { mail: "mailto:leo@onemustardseed.com" },
-  },
-  {
-    name: "Jim Aumack",
-    role: "Sales/Tours",
-    tagline: "Outreach & Relationships",
-    bio: "Jim Aumack leads sales, promotion, and tour management for One Mustard Seed. Drawing on decades of experience from his successful career at Worthington Foods, he helps build outreach, partnerships, and ministry opportunities with professionalism, strategy, and purpose.",
-    img: jim,
-    color: "from-earth to-forest-deep",
-    socials: { mail: "mailto:jim@onemustardseed.com" },
-  },
-  {
-    name: "Alex Aguilera",
-    role: "Assistant for Operations",
-    tagline: "PR & Communications",
-    bio: "Alex Aguilera supports operations, production, touring, marketing, communications, and social media for One Mustard Seed while completing his university studies. He helps keep projects organized, tours moving, and ministry content connected with families and audiences.",
-    img: alex,
-    color: "from-gold to-earth",
-    socials: { mail: "mailto:alex@onemustardseed.com" },
-  },
-  {
-    name: "Angelisse Villamizar",
-    role: "Production Assistant",
-    tagline: "Production & Organization",
-    bio: "Angelisse Villamizar supports One Mustard Seed through production organization, script management, CRM, customer communication, and back-office coordination while completing her university studies. Her behind-the-scenes work helps keep projects moving and ministry details organized.",
-    img: angelisse,
-    color: "from-forest to-gold",
-    socials: { mail: "mailto:angelisse@onemustardseed.com" },
-  },
-];
+
 
 
 export const Route = createFileRoute("/team")({
@@ -71,6 +21,7 @@ export const Route = createFileRoute("/team")({
 });
 
 function TeamPage() {
+  const { team: LEADERSHIP } = useSiteContent();
   return (
     <div className="bg-background text-foreground min-h-screen flex flex-col">
       <SiteHeader />
@@ -113,7 +64,7 @@ function TeamPage() {
                       </div>
                       <div className="flex items-center gap-3 border-t border-white/10 pt-4">
                         <a
-                          href={m.socials.mail}
+                          href={`mailto:${m.email}`}
                           aria-label={`Email ${m.name}`}
                           className="grid h-10 w-10 place-items-center rounded-full border border-white/15 text-cream transition hover:border-gold hover:bg-gold hover:text-forest-night"
                         >
@@ -159,10 +110,10 @@ function TeamPage() {
                       "Faith as small as a mustard seed can grow into something bigger than we imagined. We’re trusting God one step at a time."
                     </blockquote>
                     <div className="flex items-center gap-4 pt-2">
-                      <img src={rich} alt="Rich Aguilera" className="h-12 w-12 rounded-full border-2 border-gold/40 object-cover object-top" />
+                      <img src={LEADERSHIP[0]?.img} alt={LEADERSHIP[0]?.name || ""} className="h-12 w-12 rounded-full border-2 border-gold/40 object-cover object-top" />
                       <div>
-                        <p className="text-sm font-bold text-cream">Rich Aguilera</p>
-                        <p className="text-[11px] font-semibold uppercase tracking-widest text-gold">President/Creative Director</p>
+                        <p className="text-sm font-bold text-cream">{LEADERSHIP[0]?.name}</p>
+                        <p className="text-[11px] font-semibold uppercase tracking-widest text-gold">{LEADERSHIP[0]?.role}</p>
                       </div>
                     </div>
                   </div>

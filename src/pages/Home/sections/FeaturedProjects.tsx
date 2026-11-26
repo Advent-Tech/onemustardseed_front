@@ -1,18 +1,19 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import type { MouseEvent } from "react";
-import { FEATURED_PROJECTS } from "../../../data/home-data";
+import { useSiteContent } from "@/lib/siteContent";
+import { SmartLink } from "@/components/oms/SmartLink";
 import { Reveal } from "@/components/oms/Reveal";
 
 /** Bento layout: sizes carry priority (Kids Bible Flix first), and each tile has a light that follows the pointer. */
-const SPAN: Record<string, string> = {
-  "kids-flix": "lg:col-start-1 lg:row-start-1 lg:col-span-2 lg:row-span-2",
-  newsletter: "lg:col-start-3 lg:row-start-1",
-  podcast: "lg:col-start-4 lg:row-start-1 lg:row-span-2",
-  "about-us": "lg:col-start-3 lg:row-start-2",
-  "live-stage-shows": "lg:col-start-1 lg:row-start-3 lg:col-span-2",
-  prayer: "lg:col-start-3 lg:row-start-3 lg:col-span-2",
-};
+const SPAN = [
+  "lg:col-start-1 lg:row-start-1 lg:col-span-2 lg:row-span-2",
+  "lg:col-start-3 lg:row-start-1",
+  "lg:col-start-4 lg:row-start-1 lg:row-span-2",
+  "lg:col-start-1 lg:row-start-3 lg:col-span-2",
+  "lg:col-start-3 lg:row-start-2",
+  "lg:col-start-3 lg:row-start-3 lg:col-span-2",
+];
 
 function spot(e: MouseEvent<HTMLElement>) {
   const r = e.currentTarget.getBoundingClientRect();
@@ -21,6 +22,7 @@ function spot(e: MouseEvent<HTMLElement>) {
 }
 
 export function FeaturedProjects() {
+  const { projects } = useSiteContent();
   return (
     <section id="projects" className="aura relative scroll-mt-8 py-20 sm:py-32">
       <div className="mx-auto max-w-[1320px] px-6 sm:px-10">
@@ -39,11 +41,11 @@ export function FeaturedProjects() {
         </div>
 
         <div className="mt-14 grid auto-rows-[320px] gap-4 sm:grid-cols-2 sm:gap-5 lg:auto-rows-[300px] lg:grid-cols-4">
-          {FEATURED_PROJECTS.map((p, i) => (
-            <Reveal key={p.id} delay={(i % 3) * 90} className={`${SPAN[p.id] ?? ""} h-full`}>
-              <Link
+          {projects.map((p, i) => (
+            <Reveal key={p.id || i} delay={(i % 3) * 90} className={`${SPAN[i] ?? ""} h-full`}>
+              <SmartLink
                 to={p.to}
-                onMouseMove={spot}
+                onMouseMove={spot as any}
                 className="spotlight group relative flex h-full overflow-hidden rounded-[2rem] bg-forest-night ring-1 ring-white/10 transition-all duration-500 hover:-translate-y-1 hover:ring-gold/50"
               >
                 <img
@@ -52,7 +54,7 @@ export function FeaturedProjects() {
                   loading="lazy"
                   width={900}
                   height={1125}
-                  className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.07] ${p.id === "newsletter" ? "object-top" : ""}`}
+                  className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.07] ${/newsletter/i.test(p.title) ? "object-top" : ""}`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-forest-night via-forest-night/70 to-transparent" />
 
@@ -73,7 +75,7 @@ export function FeaturedProjects() {
                     </span>
                   </span>
                 </div>
-              </Link>
+              </SmartLink>
             </Reveal>
           ))}
         </div>

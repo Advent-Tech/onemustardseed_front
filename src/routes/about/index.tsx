@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero, SectionHeading } from "@/components/oms/PageHero";
 import { Reveal } from "@/components/oms/Reveal";
 import { useEffect, useRef, useState } from "react";
+import { useSiteContent } from "@/lib/siteContent";
 import connectingHearts from "@/assets/oms/about-connecting-hearts.webp";
 
 export const Route = createFileRoute("/about/")({
@@ -51,18 +52,7 @@ const VALUES = [
   },
 ];
 
-/** Timeline copy supplied by the client (About Us Page doc). */
-const TIMELINE = [
-  { year: "2006", title: "One Mustard Seed Founded", body: "One Mustard Seed is founded in Berrien Springs, Michigan, beginning a ministry dedicated to creating faith-building experiences and resources for children and families." },
-  { year: "2008", title: "Full-Time Ministry Begins", body: "One Mustard Seed transitions into full-time ministry, opening the door for expanded speaking, media production, and outreach." },
-  { year: "2012", title: "The Creation Case Produced", body: "One Mustard Seed produces The Creation Case, an original 13-episode television series exploring creation, science, nature, and evidence for a Creator." },
-  { year: "2016", title: "Live Touring Begins", body: "One Mustard Seed begins touring Dinosaur Encounter, marking the start of a growing live-event ministry reaching families across the country." },
-  { year: "2017", title: "First Feature Film Released", body: "The Mysterious Note becomes One Mustard Seed’s first feature film and begins a new chapter of family-focused filmmaking." },
-  { year: "2020", title: "Ministry Expands During COVID", body: "During the COVID-19 pandemic, One Mustard Seed produces weekly Kids Bible Zone episodes for children unable to attend church and also expands into publishing." },
-  { year: "2023", title: "God’s Great Earth Launches", body: "One Mustard Seed launches God’s Great Earth, producing a full 52-episode season and expanding its ministry into weekly podcast and audio programming." },
-  { year: "2024", title: "Film & Live Ministry Expand", body: "One Mustard Seed releases its second feature film, The Secret of the Fossil, and launches The Creation Case LIVE, a new multimedia touring production." },
-  { year: "2026", title: "A New Chapter Begins", body: "One Mustard Seed officially becomes a nonprofit ministry and launches a new generation of fully staged multimedia touring experiences.", current: true },
-];
+
 
 
 /**
@@ -97,6 +87,7 @@ function useGrowth() {
 }
 
 function AboutPage() {
+  const { timeline: TIMELINE } = useSiteContent();
   const [stemRef, growth] = useGrowth();
   return (
     <div className="bg-background text-foreground">

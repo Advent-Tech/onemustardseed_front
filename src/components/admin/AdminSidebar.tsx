@@ -15,7 +15,9 @@ import {
   Baby,
   Globe,
   Settings,
-  Music
+  Music,
+  Library,
+  LayoutTemplate
 } from "lucide-react";
 import {
   Sidebar,
@@ -34,6 +36,7 @@ const menuItems = [
   { title: "Dashboard", icon: LayoutDashboard, path: "/admin/" },
   { title: "Events", icon: Calendar, path: "/admin/events" },
   { title: "Week Of Prayer", icon: Video, path: "/admin/prayer" },
+  { title: "Video Library", icon: Library, path: "/admin/videos" },
   { title: "Films", icon: Film, path: "/admin/films" },
   { title: "KidsBibleFlix", icon: Baby, path: "/admin/kids" },
   { title: "Users", icon: Users, path: "/admin/users" },
@@ -44,6 +47,7 @@ const menuItems = [
   { title: "Shop", icon: ShoppingBag, path: "/admin/shop" },
   { title: "Promo Codes", icon: CreditCard, path: "/admin/promo-codes" },
   { title: "Newsletter", icon: Mail, path: "/admin/newsletter" },
+  { title: "Site Content", icon: LayoutTemplate, path: "/admin/content" },
   { title: "Settings", icon: Settings, path: "/admin/settings" },
 ];
 
