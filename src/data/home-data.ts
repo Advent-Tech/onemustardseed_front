@@ -8,6 +8,15 @@ import imgPrayer from "@/assets/oms/card-prayer.webp";
 /** Homepage "Section Two" — copy and images supplied by the client (Homepage Document OMS Website). */
 export const FEATURED_PROJECTS = [
   {
+    id: "live-stage-shows",
+    img: imgLive,
+    tag: "Live",
+    title: "Live Stage Shows",
+    desc: "Engaging live experiences that bring faith, adventure, and unforgettable storytelling to the stage.",
+    cta: "See events",
+    to: "/events",
+  },
+  {
     id: "kids-flix",
     img: imgKidsFlix,
     tag: "Watch",
@@ -15,15 +24,6 @@ export const FEATURED_PROJECTS = [
     desc: "Bible stories, songs, and faith-filled videos made just for kids.",
     cta: "Start watching",
     to: "/kids",
-  },
-  {
-    id: "newsletter",
-    img: imgNewsletter,
-    tag: "Join",
-    title: "Newsletter",
-    desc: "Fresh updates, family resources, and encouragement from One Mustard Seed.",
-    cta: "Subscribe",
-    to: "/newsletter",
   },
   {
     id: "podcast",
@@ -35,13 +35,13 @@ export const FEATURED_PROJECTS = [
     to: "/podcast",
   },
   {
-    id: "live-stage-shows",
-    img: imgLive,
-    tag: "Live",
-    title: "Live Stage Shows",
-    desc: "Engaging live experiences that bring faith, adventure, and unforgettable storytelling to the stage.",
-    cta: "See events",
-    to: "/events",
+    id: "movies",
+    img: "/media/movies-hero-poster.jpg",
+    tag: "Watch",
+    title: "Movies",
+    desc: "Original films and documentaries that bring Scripture and creation to life.",
+    cta: "Watch movies",
+    to: "/films",
   },
   {
     id: "about-us",
@@ -51,6 +51,15 @@ export const FEATURED_PROJECTS = [
     desc: "Meet the team helping kids know God through media, events, and resources.",
     cta: "Meet the team",
     to: "/about",
+  },
+  {
+    id: "newsletter",
+    img: imgNewsletter,
+    tag: "Join",
+    title: "Newsletter",
+    desc: "Fresh updates, family resources, and encouragement from One Mustard Seed.",
+    cta: "Subscribe",
+    to: "/newsletter",
   },
   {
     id: "prayer",

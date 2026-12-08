@@ -145,7 +145,7 @@ function PrayerSeriesPage() {
   };
 
   return (
-    <div className="theme-cinema min-h-screen flex flex-col">
+    <div className="theme-fresh min-h-screen flex flex-col">
       <SiteHeader />
 
       {/* Video Modal Overlay */}
@@ -158,7 +158,7 @@ function PrayerSeriesPage() {
             >
               Close Video
             </button>
-            <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-2xl border border-white/10 bg-black">
+            <div className="aspect-video w-full rounded-2xl overflow-hidden shadow-2xl border border-black/10 bg-black">
               {playingVideo.videoUrl && playingVideo.videoUrl.includes('vimeo.com') ? (
                 <iframe
                   src={getVimeoEmbedUrl(playingVideo.videoUrl, { autoplay: 1, title: 0, byline: 0, portrait: 0 })}
@@ -206,7 +206,7 @@ function PrayerSeriesPage() {
         <div className="relative h-[60vh] min-h-[400px] overflow-hidden bg-black flex items-center justify-center">
           <Link
             to="/prayer"
-            className="absolute top-6 left-6 z-30 inline-flex items-center gap-2 text-cream hover:text-white text-sm font-bold tracking-widest uppercase bg-black/40 px-4 py-2 rounded-lg backdrop-blur-sm transition-colors"
+            className="absolute top-6 left-6 z-30 inline-flex items-center gap-2 text-forest-night hover:text-white text-sm font-bold tracking-widest uppercase bg-black/40 px-4 py-2 rounded-lg backdrop-blur-sm transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
             All Series
@@ -258,7 +258,7 @@ function PrayerSeriesPage() {
                 <div className="absolute inset-0 flex items-center justify-center">
                   <button
                     onClick={() => setIsPreviewPlaying(true)}
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-forest-deep/80 hover:bg-forest-deep text-cream rounded-xl font-bold tracking-widest uppercase transition-all backdrop-blur-sm shadow-xl hover:scale-105 active:scale-95"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-forest-deep/80 hover:bg-[#2fa84f] text-white rounded-xl font-bold tracking-widest uppercase transition-all backdrop-blur-sm shadow-xl hover:scale-105 active:scale-95"
                   >
                     <Play className="w-4 h-4 fill-current" />
                     Watch Free Preview
@@ -366,10 +366,10 @@ function PrayerSeriesPage() {
                           <div className={`absolute inset-0 flex items-center justify-center ${isAccessible ? "bg-black/30 group-hover:bg-black/20" : "bg-black/60"}`}>
                             {isAccessible ? (
                               <div className="h-10 w-10 rounded-full bg-white/90 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                                <Play className="h-4 w-4 text-cream fill-forest-deep ml-0.5" />
+                                <Play className="h-4 w-4 text-forest-night fill-forest-deep ml-0.5" />
                               </div>
                             ) : (
-                              <div className="h-10 w-10 rounded-full bg-white/20 backdrop-blur flex items-center justify-center">
+                              <div className="h-10 w-10 rounded-full bg-white shadow-sm backdrop-blur flex items-center justify-center">
                                 <Lock className="h-4 w-4 text-white" />
                               </div>
                             )}
@@ -473,16 +473,16 @@ function PrayerSeriesPage() {
                   </p>
                 </div>
               ) : (
-                <div className="p-8 rounded-[2rem] bg-forest-deep text-cream shadow-2xl overflow-hidden relative">
+                <div className="p-8 rounded-[2rem] bg-[#2fa84f] text-white shadow-2xl overflow-hidden relative">
                   <div className="absolute top-0 right-0 w-40 h-40 bg-gold/10 rounded-full -translate-y-1/2 translate-x-1/2" />
                   <div className="relative">
                     <span className="text-[10px] font-black uppercase tracking-[0.3em] text-gold/80 block mb-2">
                       {series.status === "upcoming" ? "Pre-Order Access" : "Full Series Access"}
                     </span>
                     <div className="font-display text-5xl font-medium text-gold mb-1">${series.price}</div>
-                    <div className="text-cream/60 text-sm mb-6">per school or church · {series.accessDays} days</div>
+                    <div className="text-foreground/60 text-sm mb-6">per school or church · {series.accessDays} days</div>
 
-                    <ul className="space-y-3 mb-8 text-sm text-cream/80">
+                    <ul className="space-y-3 mb-8 text-sm text-foreground/80">
                       {[
                         "Five video sessions",
                         "14-day access",

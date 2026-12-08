@@ -6,13 +6,18 @@ import { SmartLink } from "@/components/oms/SmartLink";
 import { Reveal } from "@/components/oms/Reveal";
 
 /** Bento layout: sizes carry priority (Kids Bible Flix first), and each tile has a light that follows the pointer. */
+/* Data order: 0 Events, 1 Kids Bible Flix, 2 God's Great Earth, 3 Movies, 4 About, 5 Newsletter, 6 Week of Prayer.
+   The grid is 4 columns of 150px rows. Sizes follow the client's order: Events (largest) > Kids Bible Flix > God's Great Earth > Movies. */
+/* Data order: 0 Events, 1 Kids Bible Flix, 2 God's Great Earth, 3 Movies, 4 About, 5 Newsletter, 6 Week of Prayer.
+   The grid is 4 columns of 150px rows. Sizes follow the client's order: Events (largest) > Kids Bible Flix > God's Great Earth > Movies. */
 const SPAN = [
-  "lg:col-start-1 lg:row-start-1 lg:col-span-2 lg:row-span-2",
-  "lg:col-start-3 lg:row-start-1",
-  "lg:col-start-4 lg:row-start-1 lg:row-span-2",
-  "lg:col-start-1 lg:row-start-3 lg:col-span-2",
-  "lg:col-start-3 lg:row-start-2",
-  "lg:col-start-3 lg:row-start-3 lg:col-span-2",
+  "lg:col-start-1 lg:row-start-1 lg:col-span-2 lg:row-span-4",   // Events: largest
+  "lg:col-start-3 lg:row-start-1 lg:col-span-2 lg:row-span-3",   // Kids Bible Flix
+  "lg:col-start-3 lg:row-start-4 lg:row-span-4",                 // God's Great Earth (tall)
+  "lg:col-start-4 lg:row-start-4 lg:row-span-2",                 // Movies
+  "lg:col-start-1 lg:row-start-5 lg:row-span-3",                 // About
+  "lg:col-start-2 lg:row-start-5 lg:row-span-3",                 // Newsletter
+  "lg:col-start-4 lg:row-start-6 lg:row-span-2",                 // Week of Prayer
 ];
 
 function spot(e: MouseEvent<HTMLElement>) {
@@ -40,7 +45,7 @@ export function FeaturedProjects() {
           </Reveal>
         </div>
 
-        <div className="mt-14 grid auto-rows-[320px] gap-4 sm:grid-cols-2 sm:gap-5 lg:auto-rows-[300px] lg:grid-cols-4">
+        <div className="mt-14 grid auto-rows-[320px] gap-4 sm:grid-cols-2 sm:gap-5 lg:auto-rows-[150px] lg:grid-cols-4">
           {projects.map((p, i) => (
             <Reveal key={p.id || i} delay={(i % 3) * 90} className={`${SPAN[i] ?? ""} h-full`}>
               <SmartLink
@@ -58,7 +63,7 @@ export function FeaturedProjects() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-forest-night via-forest-night/70 to-transparent" />
 
-                <span aria-hidden className="absolute left-5 top-5 font-display text-5xl font-light italic leading-none text-cream/80 outline-text sm:text-6xl">
+                <span aria-hidden className="absolute left-5 top-5 font-display text-4xl font-light italic leading-none text-cream/80 outline-text sm:text-6xl">
                   0{i + 1}
                 </span>
                 <span className="glass absolute right-5 top-5 rounded-full px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-cream">

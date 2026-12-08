@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { SearchDialog } from "@/components/layout/SearchDialog";
 import { AnnouncementBar } from "@/components/oms/AnnouncementBar";
 import { Link, useLocation } from "@tanstack/react-router";
 import { Search, User, Menu, X, ShoppingBag, ChevronDown } from "lucide-react";
@@ -38,8 +39,18 @@ export function SiteHeader() {
   const [isAdmin, setIsAdmin] = useState(false);
   const [cartCount, setCartCount] = useState(0);
   const location = useLocation();
+  const [searchOpen, setSearchOpen] = useState(false);
   const isHome = location.pathname === "/";
-  const isCinema = /^\/(kids|films|prayer|events)(\/|$)/.test(location.pathname);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement)?.tagName;
+      const typing = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (e.target as HTMLElement)?.isContentEditable;
+      if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !typing)) { e.preventDefault(); setSearchOpen(true); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+  const isCinema = /^\/(films|events)(\/|$)/.test(location.pathname);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -186,7 +197,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <button aria-label="Search" className="grid h-11 w-11 place-items-center rounded-full text-[#faf7ee]/80 transition hover:bg-white/10 hover:text-[#faf7ee]">
+          <button aria-label="Search the website" aria-haspopup="dialog" onClick={() => setSearchOpen(true)} className="grid h-11 w-11 place-items-center rounded-full text-[#faf7ee]/80 transition hover:bg-white/10 hover:text-[#faf7ee]">
             <Search className="h-5 w-5" strokeWidth={2.5} />
           </button>
           
@@ -303,6 +314,7 @@ export function SiteHeader() {
           </nav>
         </div>
       )}
+      <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
     </header>
   );
 }

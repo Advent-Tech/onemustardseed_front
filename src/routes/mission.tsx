@@ -1,3 +1,4 @@
+import missionHeader from "@/assets/oms/mission-header.webp";
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -21,7 +22,7 @@ function MissionPage() {
         {/* Hero */}
         <section className="relative min-h-[70vh] flex items-center justify-center pt-24 overflow-hidden">
           <div className="absolute inset-0 z-0 bg-forest-night">
-            <div className="absolute inset-0 opacity-40 bg-[url('https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80')] bg-cover bg-center" />
+            <img src={missionHeader} alt="" className="absolute inset-0 h-full w-full object-cover object-right opacity-55" />
             <div className="absolute inset-0 bg-gradient-to-b from-[#050704]/40 via-[#050704]/80 to-[#050704]" />
           </div>
 

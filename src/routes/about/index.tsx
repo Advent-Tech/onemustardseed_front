@@ -87,7 +87,7 @@ function useGrowth() {
 }
 
 function AboutPage() {
-  const { timeline: TIMELINE } = useSiteContent();
+  const { timeline: TIMELINE, donate } = useSiteContent();
   const [stemRef, growth] = useGrowth();
   return (
     <div className="bg-background text-foreground">
@@ -236,9 +236,7 @@ function AboutPage() {
                     Whether you’re a parent watching with your children, a teacher using our curricula, or a donor standing with our mission, we thank you. Together, we are building a shelter of faith.
                   </p>
                   <div className="flex flex-wrap gap-4 pt-2">
-                    <Link to="/support" className="btn-sheen rounded-full bg-gradient-gold px-8 py-4 text-sm font-bold uppercase tracking-widest text-gold-foreground shadow-glow transition hover:scale-105 active:scale-95">
-                      Support Our Mission
-                    </Link>
+                    <a href={donate.general} target="_blank" rel="noopener noreferrer" className="btn-sheen rounded-full bg-gradient-gold px-8 py-4 text-sm font-bold uppercase tracking-widest text-gold-foreground shadow-glow transition hover:scale-105 active:scale-95">Support Our Mission</a>
                     <Link to="/contact" className="rounded-full border border-cream/30 px-8 py-4 text-sm font-bold uppercase tracking-widest text-cream transition hover:scale-105 hover:border-gold hover:text-gold">
                       Get In Touch
                     </Link>

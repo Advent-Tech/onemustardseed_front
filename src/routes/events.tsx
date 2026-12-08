@@ -88,8 +88,8 @@ function EventsHero() {
           Live Events
         </span>
 
-        <h1 className="animate-fade-up mt-7 font-display font-light leading-[0.86] tracking-[-0.035em] text-cream [animation-delay:150ms] text-[clamp(4.2rem,14vw,13rem)]">
-          Live<br /><span className="italic text-gold">Events</span><span className="text-gold">.</span>
+        <h1 className="animate-fade-up mt-7 font-display font-light leading-[0.86] tracking-[-0.035em] text-cream [animation-delay:150ms] text-[clamp(2.8rem,8.4vw,7.6rem)]">
+          <span className="headline-outline">Live</span><br /><span className="headline-outline-gold italic">Events</span><span className="text-gold">.</span>
         </h1>
 
         <p className="animate-fade-up mt-8 max-w-2xl text-lg font-light leading-relaxed text-cream/90 [animation-delay:300ms] sm:text-xl">
@@ -433,7 +433,7 @@ function EventsPage() {
         <ExperienceSection />
         <FaithSection />
         <MomentsBand />
-        <GivingBanner />
+        <GivingBanner variant="dinosaur" />
       </main>
       <SiteFooter />
     </div>

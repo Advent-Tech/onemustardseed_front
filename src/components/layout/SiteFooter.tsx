@@ -94,11 +94,6 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
-      <div aria-hidden className="pointer-events-none select-none overflow-hidden px-4 pb-2 pt-4 text-center">
-        <div className="whitespace-nowrap font-display text-[clamp(2.2rem,10.8vw,13rem)] font-light italic leading-[0.9] tracking-tight outline-text">
-          One Mustard Seed
-        </div>
-      </div>
     </footer>
   );
 }

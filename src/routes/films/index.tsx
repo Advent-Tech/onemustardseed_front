@@ -22,7 +22,7 @@ function FilmsLandingPage() {
   const [isMuted, setIsMuted] = useState(true);
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, duration: 30 });
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
-  const [filmsHeroVimeo, setFilmsHeroVimeo] = useState("https://vimeo.com/1209490802");
+  const [filmsHeroVimeo, setFilmsHeroVimeo] = useState("/media/movies-hero.mp4");
   const [filmsHeroTitle, setFilmsHeroTitle] = useState("Explore the official library of original productions. High-definition documentaries and films exploring the design, majesty, and theological depth of God’s great creation.");
 
   const toggleMute = () => {

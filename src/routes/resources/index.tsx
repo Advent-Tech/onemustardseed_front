@@ -11,6 +11,7 @@ import { toast } from "sonner";
 import { Card } from "../../components/ui/card";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "../../components/ui/dialog";
 import { Label } from "../../components/ui/label";
+import resourcesHeader from "@/assets/oms/resources-header.webp";
 
 export const Route = createFileRoute("/resources/")({
   component: ResourcesLandingPage,
@@ -117,16 +118,10 @@ function ResourcesLandingPage() {
       <main className="flex-grow pt-24">
         {/* Resources Hero with Blurred Background Image */}
         <section className="relative py-32 overflow-hidden bg-forest-deep text-cream">
-          {/* Blurred Background Image */}
-          <div className="absolute inset-0 w-full h-full">
-            <img
-              src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&q=80&w=1200"
-              alt="Blurred background"
-              className="w-full h-full object-cover blur-lg scale-110 opacity-30 select-none pointer-events-none"
-            />
-            {/* Dark vignette overlays */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-forest-deep/60 to-forest-deep" />
-            <div className="absolute inset-0 bg-radial-gradient(circle_at_center, transparent_20%, rgba(0,0,0,0.4)_100%)" />
+          {/* Client header video (poster = client header image, also used when motion is reduced) */}
+          <div className="absolute inset-0 h-full w-full">
+            <video src="/media/resources-hero.mp4" poster={resourcesHeader} autoPlay loop muted playsInline preload="metadata" aria-hidden className="h-full w-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-forest-deep/70 to-forest-deep" />
           </div>
 
           <div className="relative mx-auto max-w-7xl px-6 text-center space-y-6 z-10">

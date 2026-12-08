@@ -9,6 +9,7 @@ import { usePodcast } from "../podcast";
 import applePodcastsLogo from "@/assets/logo/Apple Podcasts.png";
 import spotifyLogo from "@/assets/logo/Spotify.png";
 import youtubeLogo from "@/assets/logo/YouTube.svg";
+import { Equalizer, NightSky } from "@/components/oms/Equalizer";
 import gGeLogo from "@/assets/oms/podcast-gge-logo.webp";
 import bookOnTable from "@/assets/oms/podcast-book-on-table.webp";
 import overcastLogo from "@/assets/logo/Overcast.png";
@@ -154,12 +155,13 @@ function PodcastLandingPage() {
   };
 
   return (
-    <div className="bg-background min-h-screen flex flex-col">
+    <div className="theme-podcast bg-background min-h-screen flex flex-col">
       <SiteHeader />
       <main className="flex-grow pt-24">
         {/* Podcast Hero */}
-        <section className="relative py-24 overflow-hidden bg-forest-deep text-cream">
-          <div className="absolute inset-0 opacity-15 bg-[radial-gradient(circle_at_20%_30%,var(--gold),transparent_60%)]" />
+        <section className="relative isolate overflow-hidden bg-forest-deep py-24 pb-40 text-cream sm:pb-52">
+          <NightSky />
+          <Equalizer bars={64} colors={["#2dd4bf", "#ffc93c", "#ffffff"]} className="absolute inset-x-0 bottom-0 z-0 h-28 px-4 opacity-70 sm:h-36" />
           <div className="relative mx-auto max-w-7xl px-6 grid lg:grid-cols-2 gap-16 items-center">
             <div className="animate-fade-up">
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/20 text-gold text-[10px] font-bold uppercase tracking-widest mb-6">

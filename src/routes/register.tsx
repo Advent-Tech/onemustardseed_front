@@ -67,10 +67,12 @@ function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-4 relative overflow-hidden">
+    <div className="theme-light min-h-screen bg-gradient-to-br from-[#bfe3a0] via-[#dcebc4] to-[#ffe9a8] text-foreground flex flex-col items-center justify-center p-4 relative overflow-hidden">
       {/* Background Decor */}
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-forest/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-gold/5 rounded-full blur-3xl" />
+      <div className="absolute top-[-12%] left-[-8%] h-[46%] w-[46%] rounded-full bg-[#8cb43c]/35" />
+      <div className="absolute top-[18%] right-[8%] h-24 w-24 rounded-full bg-[#ffd23f]/70" />
+      <div className="absolute bottom-[-14%] right-[-8%] h-[50%] w-[50%] rounded-full bg-[#ffd23f]/45" />
+      <div className="absolute bottom-[12%] left-[7%] h-16 w-16 rounded-full bg-white/60" />
 
       <Link
         to="/"
@@ -104,7 +106,7 @@ function RegisterPage() {
           )}
         </div>
 
-        <Card className="border-border/50 bg-card/50 backdrop-blur-xl shadow-2xl rounded-[2.5rem] p-4">
+        <Card className="border-white bg-white shadow-[0_40px_80px_-40px_rgba(30,90,40,0.55)] ring-1 ring-black/5 rounded-[2.5rem] p-4">
           <CardHeader className="space-y-1">
             <CardTitle className="text-xl">Register</CardTitle>
             <CardDescription>Enter your details below to create an account</CardDescription>
@@ -119,7 +121,7 @@ function RegisterPage() {
                     id="name"
                     type="text"
                     placeholder="John Doe"
-                    className="pl-10 h-12 rounded-xl bg-background/50 border-border/50"
+                    className="pl-10 h-12 rounded-xl bg-[#f6faee] border-[#d7e8bd]"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     required
@@ -134,7 +136,7 @@ function RegisterPage() {
                     id="email"
                     type="email"
                     placeholder="name@example.com"
-                    className="pl-10 h-12 rounded-xl bg-background/50 border-border/50"
+                    className="pl-10 h-12 rounded-xl bg-[#f6faee] border-[#d7e8bd]"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     required
@@ -149,7 +151,7 @@ function RegisterPage() {
                     id="password"
                     type="password"
                     placeholder="••••••••"
-                    className="pl-10 h-12 rounded-xl bg-background/50 border-border/50"
+                    className="pl-10 h-12 rounded-xl bg-[#f6faee] border-[#d7e8bd]"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     required
@@ -172,7 +174,7 @@ function RegisterPage() {
                   <div className="w-full border-t border-border/50"></div>
                 </div>
                 <div className="relative flex justify-center text-xs uppercase">
-                  <span className="bg-background px-2 text-muted-foreground font-bold tracking-widest">Or sign up with</span>
+                  <span className="bg-white px-2 text-muted-foreground font-bold tracking-widest">Or sign up with</span>
                 </div>
               </div>
 

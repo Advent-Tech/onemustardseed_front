@@ -9,7 +9,7 @@ export const Route = createFileRoute("/prayer/dashboard")({
 
 function DashboardPage() {
   return (
-    <div className="theme-cinema min-h-screen flex flex-col">
+    <div className="theme-fresh min-h-screen flex flex-col">
       <SiteHeader />
       <main className="flex-grow pt-24 bg-muted/20">
         <div className="mx-auto max-w-7xl px-6 py-12">
@@ -64,18 +64,18 @@ function DashboardPage() {
               </div>
 
               {/* Continue Watching */}
-              <div className="p-10 rounded-[2.5rem] bg-forest-deep text-cream overflow-hidden relative group">
+              <div className="p-10 rounded-[2.5rem] bg-[#2fa84f] text-white overflow-hidden relative group">
                 <div className="absolute right-0 top-0 w-1/2 h-full opacity-10 bg-[radial-gradient(circle_at_right,var(--gold),transparent_70%)]" />
                 <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
                   <div className="max-w-md">
                     <span className="text-[10px] font-bold uppercase tracking-widest text-gold/80 mb-3 block">Next Up</span>
                     <h3 className="font-display text-3xl font-medium mb-4">Night 05: The Earth's Renewal</h3>
-                    <p className="text-sm text-cream/70 leading-relaxed mb-6">You're making great progress! Continue your journey through the creation story.</p>
+                    <p className="text-sm text-foreground/70 leading-relaxed mb-6">You're making great progress! Continue your journey through the creation story.</p>
                     <Link to="/prayer/video" className="inline-flex items-center gap-3 rounded-full bg-gold px-8 py-4 text-sm font-bold uppercase tracking-widest text-gold-foreground transition hover:scale-105">
                       Resume Now <ChevronRight className="h-4 w-4" />
                     </Link>
                   </div>
-                  <div className="relative aspect-video w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl border border-white/5">
+                  <div className="relative aspect-video w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl border border-black/10">
                     <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?auto=format&fit=crop&q=80&w=800" alt="Preview" className="w-full h-full object-cover" />
                     <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
                       <Play className="h-10 w-10 text-white fill-current" />

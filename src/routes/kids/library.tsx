@@ -107,7 +107,7 @@ function KidsLibraryPage() {
 
   if (checkingAccess) {
     return (
-      <div className="theme-cinema flex min-h-screen flex-col">
+      <div className="theme-sunny flex min-h-screen flex-col">
         <SiteHeader />
         <main className="mx-auto w-full max-w-[1700px] flex-grow px-4 pt-28 sm:px-6"><VideoGridSkeleton count={8} /></main>
       </div>
@@ -117,23 +117,23 @@ function KidsLibraryPage() {
   // No access — paywall with a locked preview
   if (!hasAccess) {
     return (
-      <div className="theme-cinema flex min-h-screen flex-col">
+      <div className="theme-sunny flex min-h-screen flex-col">
         <SiteHeader />
         <main className="flex-grow pt-24">
           <section className="mx-auto max-w-2xl px-4 py-14 sm:px-6">
-            <div className="rounded-3xl border border-white/10 bg-cinema-raise p-8 text-center sm:p-12">
+            <div className="rounded-3xl border border-black/10 bg-white p-8 text-center sm:p-12">
               <div className="mx-auto mb-6 grid h-16 w-16 place-items-center rounded-full bg-gold/10"><Lock className="h-8 w-8 text-gold" /></div>
-              <h1 className="font-display text-4xl font-semibold text-cream">Unlock full access</h1>
-              <p className="mt-4 leading-relaxed text-cream/70">
-                Unlimited access to all series, audio stories, Creation Case episodes, and OMS kids resources. Start your <strong className="text-cream">7-day free trial</strong> or get lifetime access for <strong className="text-cream">$99</strong>.
+              <h1 className="font-display text-4xl font-semibold text-forest-night">Unlock full access</h1>
+              <p className="mt-4 leading-relaxed text-foreground/70">
+                Unlimited access to all series, audio stories, Creation Case episodes, and OMS kids resources. Start your <strong className="text-forest-night">7-day free trial</strong> or get lifetime access for <strong className="text-forest-night">$99</strong>.
               </p>
               <ul className="mt-7 grid gap-3 text-left sm:grid-cols-2">
                 {["100% ad-free content", "All series & audio stories", "Creation Case episodes", "Downloadable guides", "New content added regularly", "Cancel anytime"].map((f) => (
-                  <li key={f} className="flex items-center gap-2 text-sm text-cream"><Check className="h-4 w-4 shrink-0 text-gold" />{f}</li>
+                  <li key={f} className="flex items-center gap-2 text-sm text-forest-night"><Check className="h-4 w-4 shrink-0 text-gold" />{f}</li>
                 ))}
               </ul>
               <Link to="/kids/subscribe" className="btn-sheen mt-8 block w-full rounded-full bg-cream py-4 text-sm font-bold uppercase tracking-widest text-black transition hover:scale-[1.02]">View plans & subscribe →</Link>
-              <p className="mt-4 text-xs text-cream/50">
+              <p className="mt-4 text-xs text-foreground/50">
                 Already subscribed?{" "}
                 <Link to="/login" search={{ redirect: "/kids/library", theme: "kids" }} className="font-bold text-gold hover:underline">Sign in</Link>
               </p>
@@ -141,10 +141,11 @@ function KidsLibraryPage() {
           </section>
 
           <section className="mx-auto max-w-[1700px] px-4 pb-20 sm:px-6">
-            <h2 className="mb-6 text-lg font-semibold text-cream">Preview what’s inside</h2>
+            <h2 className="mb-6 text-lg font-semibold text-forest-night">Preview what’s inside</h2>
             <div className={VIDEO_GRID}>
               {seriesList.slice(0, 8).map((s, i) => (
                 <VideoCard
+                    tone="kids"
                   key={s._id || s.id}
                   index={i}
                   to="/kids/subscribe"
@@ -153,7 +154,7 @@ function KidsLibraryPage() {
                   avatar={logoImg}
                   channel="Kids Bible Flix"
                   meta={s.topic}
-                  locked={<div className="absolute inset-0 grid place-items-center bg-black/55 backdrop-blur-[2px]"><Lock className="h-7 w-7 text-cream/90" /></div>}
+                  locked={<div className="absolute inset-0 grid place-items-center bg-black/55 backdrop-blur-[2px]"><Lock className="h-7 w-7 text-foreground/90" /></div>}
                 />
               ))}
             </div>
@@ -165,42 +166,43 @@ function KidsLibraryPage() {
   }
 
   return (
-    <div className="theme-cinema flex min-h-screen flex-col">
+    <div className="theme-sunny flex min-h-screen flex-col">
       <SiteHeader />
       <main className="flex-grow pt-20 sm:pt-24">
         <div className="mx-auto max-w-[1700px] px-4 sm:px-6">
           <div className="flex flex-wrap items-center gap-4 pt-4">
             <img src={logoImg} alt="" className="h-14 w-14 rounded-full bg-cream object-contain p-1.5" />
             <div className="mr-auto">
-              <h1 className="font-display text-3xl font-semibold text-cream">Library</h1>
-              <p className="flex items-center gap-1.5 text-sm text-cream/60"><Crown className="h-3.5 w-3.5 text-gold" />{accessType || "Premium"} member</p>
+              <h1 className="font-display text-3xl font-semibold text-forest-night">Library</h1>
+              <p className="flex items-center gap-1.5 text-sm text-foreground/60"><Crown className="h-3.5 w-3.5 text-gold" />{accessType || "Premium"} member</p>
             </div>
             <label className="relative w-full sm:w-96">
               <span className="sr-only">Search the library</span>
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-cream/50" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/50" />
               <input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search stories, series, or topics"
-                className="h-11 w-full rounded-full border border-white/15 bg-white/[0.06] pl-11 pr-10 text-sm text-cream placeholder:text-cream/40 focus:border-gold focus:outline-none"
+                className="h-11 w-full rounded-full border border-black/10 bg-white shadow-sm pl-11 pr-10 text-sm text-forest-night placeholder:text-foreground/40 focus:border-gold focus:outline-none"
               />
               {searchQuery && (
-                <button onClick={() => setSearchQuery("")} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 text-cream/60 hover:text-cream"><X className="h-4 w-4" /></button>
+                <button onClick={() => setSearchQuery("")} aria-label="Clear search" className="absolute right-3 top-1/2 -translate-y-1/2 text-foreground/60 hover:text-forest-night"><X className="h-4 w-4" /></button>
               )}
             </label>
           </div>
 
-          <ChipBar chips={TOPICS} active={activeTopic} onChange={setActiveTopic} label="Filter by topic" />
+          <ChipBar tone="kids" chips={TOPICS} active={activeTopic} onChange={setActiveTopic} label="Filter by topic" />
 
           <section className="py-8" aria-live="polite">
             {isLoading ? (
               <VideoGridSkeleton />
             ) : filteredContent.length === 0 ? (
-              <p className="rounded-2xl border border-dashed border-white/15 p-12 text-center text-cream/60">Nothing matches that yet. Try another topic or search.</p>
+              <p className="rounded-2xl border border-dashed border-black/10 p-12 text-center text-foreground/60">Nothing matches that yet. Try another topic or search.</p>
             ) : (
               <div className={VIDEO_GRID}>
                 {filteredContent.map((s, i) => (
                   <VideoCard
+                    tone="kids"
                     key={s._id || s.id}
                     index={i}
                     to="/kids/watch/$seriesId"

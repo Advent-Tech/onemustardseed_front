@@ -1,4 +1,5 @@
 import { API_URL, mediaUrl } from "../lib/api";
+import teamHeader from "@/assets/oms/team-header.webp";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";

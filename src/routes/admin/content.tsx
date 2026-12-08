@@ -110,7 +110,7 @@ function SiteContentAdmin() {
 
       <Tabs defaultValue="home">
         <TabsList className="flex h-auto flex-wrap justify-start gap-1">
-          {[["home", "Homepage"], ["about", "About timeline"], ["team", "Team"], ["notice", "Announcement"], ["social", "Social links"], ["giving", "Giving numbers"]].map(([v, l]) => <TabsTrigger key={v} value={v}>{l}</TabsTrigger>)}
+          {[["home", "Homepage"], ["about", "About timeline"], ["team", "Team"], ["notice", "Announcement"], ["social", "Social links"], ["giving", "Giving numbers"], ["donate", "Donation links"]].map(([v, l]) => <TabsTrigger key={v} value={v}>{l}</TabsTrigger>)}
         </TabsList>
 
         {/* ── Homepage ── */}
@@ -130,7 +130,7 @@ function SiteContentAdmin() {
           </section>
 
           <section className="space-y-4 rounded-2xl border bg-card p-5">
-            <div className="flex items-center justify-between"><div><h2 className="text-lg font-semibold">The six project cards</h2><p className="text-sm text-muted-foreground">Same six places on the page. Edit the picture, words and where each one leads.</p></div><Button variant="ghost" size="sm" onClick={() => reset("projects", "the project cards")}><RotateCcw className="mr-2 h-4 w-4" />Reset</Button></div>
+            <div className="flex items-center justify-between"><div><h2 className="text-lg font-semibold">The project cards</h2><p className="text-sm text-muted-foreground">Edit the picture, words and where each one leads.</p></div><Button variant="ghost" size="sm" onClick={() => reset("projects", "the project cards")}><RotateCcw className="mr-2 h-4 w-4" />Reset</Button></div>
             <div className="grid gap-5 lg:grid-cols-2">
               {draft.projects.map((p, i) => {
                 const set = (patch: Partial<typeof p>) => upd("projects", draft.projects.map((x, k) => (k === i ? { ...x, ...patch } : x)));
@@ -220,6 +220,14 @@ function SiteContentAdmin() {
             <div key={k} className="space-y-1"><Label htmlFor={`s-${k}`} className="capitalize">{k} page link</Label><Input id={`s-${k}`} value={draft.social[k]} onChange={(e) => upd("social", { ...draft.social, [k]: e.target.value })} placeholder={`https://www.${k}.com/…`} /></div>
           ))}
           <div className="space-y-1"><Label htmlFor="s-email">Public email address</Label><Input id="s-email" value={draft.social.email} onChange={(e) => upd("social", { ...draft.social, email: e.target.value })} placeholder="hello@onemustardseed.com" /></div>
+        </TabsContent>
+
+        {/* ── Donation links ── */}
+        <TabsContent value="donate" className="max-w-2xl space-y-4 rounded-2xl border bg-card p-5">
+          <p className="text-sm text-muted-foreground">Every donation button on the website opens one of these two Zeffy pages in a new tab.</p>
+          <div className="space-y-1"><Label htmlFor="d-gen">General donations (used on every page except Events)</Label><Input id="d-gen" type="url" value={draft.donate.general} onChange={(e) => upd("donate", { ...draft.donate, general: e.target.value })} /></div>
+          <div className="space-y-1"><Label htmlFor="d-dino">Dinosaur Encounter donations (used on the Events page)</Label><Input id="d-dino" type="url" value={draft.donate.dinosaur} onChange={(e) => upd("donate", { ...draft.donate, dinosaur: e.target.value })} /></div>
+          <Button variant="ghost" size="sm" onClick={() => reset("donate", "the donation links")}><RotateCcw className="mr-2 h-4 w-4" />Reset to the original links</Button>
         </TabsContent>
 
         {/* ── Giving numbers ── */}

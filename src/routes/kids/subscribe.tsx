@@ -150,10 +150,10 @@ function KidsSubscribePage() {
    // Already subscribed banner
    if (alreadySubscribed) {
       return (
-         <div className="theme-cinema min-h-screen flex flex-col">
+         <div className="theme-sunny min-h-screen flex flex-col">
             <SiteHeader />
             <main className="flex-grow pt-24 flex items-center justify-center px-6">
-               <div className="max-w-lg w-full bg-card rounded-[3rem] p-12 text-center border border-white/10 shadow-2xl">
+               <div className="max-w-lg w-full bg-card rounded-[3rem] p-12 text-center border border-black/10 shadow-2xl">
                   <div className="h-24 w-24 rounded-full bg-emerald-50 flex items-center justify-center mx-auto mb-8">
                      <CheckCircle2 className="h-12 w-12 text-emerald-500" />
                   </div>
@@ -161,12 +161,12 @@ function KidsSubscribePage() {
                      <Crown className="h-4 w-4" />
                      <span className="text-xs font-bold uppercase tracking-widest capitalize">{subscriptionType || "Active"} Member</span>
                   </div>
-                  <h1 className="font-display text-4xl font-bold text-cream mb-4">You're Already In!</h1>
+                  <h1 className="font-display text-4xl font-bold text-forest-night mb-4">You're Already In!</h1>
                   <p className="text-muted-foreground mb-8 leading-relaxed">
                      You already have an active KidsBibleFlix {subscriptionType === "lifetime" ? "lifetime" : subscriptionType} subscription.
                      Head to the library to start watching!
                   </p>
-                  <Link to="/kids/library" className="block w-full py-5 rounded-3xl bg-forest-deep text-cream font-bold text-sm uppercase tracking-widest shadow-xl hover:bg-forest-deep/90 transition-all text-center">
+                  <Link to="/kids/library" className="block w-full py-5 rounded-3xl bg-forest-night text-white font-bold text-sm uppercase tracking-widest shadow-xl hover:bg-forest-night/90 transition-all text-center">
                      Go to Library →
                   </Link>
                </div>
@@ -177,7 +177,7 @@ function KidsSubscribePage() {
    }
 
    return (
-      <div className="theme-cinema min-h-screen flex flex-col">
+      <div className="theme-sunny min-h-screen flex flex-col">
          <SiteHeader />
          <main className="flex-grow pt-24">
             {/* Header */}
@@ -187,11 +187,11 @@ function KidsSubscribePage() {
                      <Sparkles className="h-4 w-4" />
                      <span className="text-[10px] font-black uppercase tracking-widest">Join Thousands of Families</span>
                   </div>
-                  <h1 className="font-display text-5xl sm:text-6xl font-bold tracking-tight text-cream mb-8 leading-tight">
+                  <h1 className="font-display text-5xl sm:text-6xl font-bold tracking-tight text-forest-night mb-8 leading-tight">
                      Unlock the World of <br />
                      <span className="italic text-gold">Pure Wonder</span>
                   </h1>
-                  <p className="text-cream/70 text-lg leading-relaxed">
+                  <p className="text-foreground/70 text-lg leading-relaxed">
                      Join thousands of families who trust KidsBibleFlix for safe, faith-building content. No ads, no hidden fees, just wonder.
                   </p>
                </div>
@@ -201,20 +201,20 @@ function KidsSubscribePage() {
             <section className="pb-24">
                <div className="mx-auto max-w-lg px-6 flex flex-col items-center">
                   {planSettings.lifetimeEnabled && (
-                     <div className="bg-gradient-to-br from-forest-deep to-[#1a3827] rounded-[3rem] p-10 lg:p-12 text-white relative overflow-hidden shadow-2xl w-full">
+                     <div className="bg-gradient-to-br from-[#8b5cf6] to-[#38bdf8] rounded-[3rem] p-10 lg:p-12 text-white relative overflow-hidden shadow-2xl w-full">
                         <div className="absolute top-8 right-8 opacity-20">
-                           <Infinity className="h-20 w-20 text-gold" />
+                           <Infinity className="h-20 w-20 text-[#ffe27a]" />
                         </div>
                         <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,#D4AF37/10,transparent_60%)]" />
                         <div className="relative z-10">
-                           <div className="inline-block bg-gold/20 text-gold px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4">Best Value</div>
+                           <div className="inline-block bg-white/25 text-[#ffe27a] px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest mb-4">Best Value</div>
                            <div className="mb-10">
                               <h3 className="font-display text-2xl font-bold mb-4">Lifetime Access</h3>
                               <div className="flex items-baseline gap-2">
                                  <span className="text-4xl font-black">${planSettings.lifetimePrice}</span>
-                                 <span className="text-white/40 font-bold uppercase tracking-widest text-xs">One-Time</span>
+                                 <span className="text-white/85 font-bold uppercase tracking-widest text-xs">One-Time</span>
                               </div>
-                              <p className="text-white/50 text-xs mt-2 font-medium">Pay once. Watch forever.</p>
+                              <p className="text-white/90 text-xs mt-2 font-medium">Pay once. Watch forever.</p>
                            </div>
                            <button
                               onClick={() => handleSubscribe("lifetime")}
@@ -223,7 +223,7 @@ function KidsSubscribePage() {
                            >
                               {isLoading === "lifetime" ? "Processing..." : `Get Lifetime Access — $${planSettings.lifetimePrice}`}
                            </button>
-                           <p className="text-center text-[10px] text-white/40 mt-4 font-bold uppercase tracking-widest">One-time payment. No subscriptions.</p>
+                           <p className="text-center text-[10px] text-white/85 mt-4 font-bold uppercase tracking-widest">One-time payment. No subscriptions.</p>
                         </div>
                      </div>
                   )}
@@ -234,54 +234,54 @@ function KidsSubscribePage() {
             <section className="py-24 bg-card">
                <div className="mx-auto max-w-7xl px-6 grid md:grid-cols-3 gap-12">
                   <div className="text-center">
-                     <div className="mx-auto h-16 w-16 rounded-3xl bg-gold/10 text-gold flex items-center justify-center mb-6">
+                     <div className="mx-auto h-16 w-16 rounded-3xl bg-gold/10 text-[#ffe27a] flex items-center justify-center mb-6">
                         <ShieldCheck className="h-8 w-8" />
                      </div>
-                     <h4 className="font-bold text-cream mb-2">Secure Checkout</h4>
-                     <p className="text-sm text-cream/70">Industry-standard 256-bit SSL encryption for all transactions.</p>
+                     <h4 className="font-bold text-forest-night mb-2">Secure Checkout</h4>
+                     <p className="text-sm text-foreground/70">Industry-standard 256-bit SSL encryption for all transactions.</p>
                   </div>
                   <div className="text-center">
                      <div className="mx-auto h-16 w-16 rounded-3xl bg-rose-50 text-rose-500 flex items-center justify-center mb-6">
                         <Users className="h-8 w-8" />
                      </div>
-                     <h4 className="font-bold text-cream mb-2">Family Focused</h4>
-                     <p className="text-sm text-cream/70">Every piece of content is hand-picked and vetted by our pastoral team.</p>
+                     <h4 className="font-bold text-forest-night mb-2">Family Focused</h4>
+                     <p className="text-sm text-foreground/70">Every piece of content is hand-picked and vetted by our pastoral team.</p>
                   </div>
                   <div className="text-center">
                      <div className="mx-auto h-16 w-16 rounded-3xl bg-amber-50 text-amber-600 flex items-center justify-center mb-6">
                         <CreditCard className="h-8 w-8" />
                      </div>
-                     <h4 className="font-bold text-cream mb-2">No Surprises</h4>
-                     <p className="text-sm text-cream/70">Clear pricing with no auto-renewal tricks. We'll remind you before any charge.</p>
+                     <h4 className="font-bold text-forest-night mb-2">No Surprises</h4>
+                     <p className="text-sm text-foreground/70">Clear pricing with no auto-renewal tricks. We'll remind you before any charge.</p>
                   </div>
                </div>
             </section>
 
             {/* Testimonials */}
-            <section className="py-24 bg-forest-deep text-cream">
+            <section className="py-24 bg-[#ffe27a] text-forest-night">
                <div className="mx-auto max-w-3xl px-6">
                   <div className="text-center mb-12">
                      <h2 className="font-display text-4xl font-bold">Loved by <span className="text-gold italic">Families</span></h2>
                   </div>
-                  <div className="relative bg-white/5 backdrop-blur rounded-[3rem] p-12 border border-white/10">
+                  <div className="relative bg-white shadow-sm backdrop-blur rounded-[3rem] p-12 border border-black/10">
                      <div className="flex gap-1 mb-6 justify-center">
                         {Array.from({ length: 5 }).map((_, i) => (
                            <Star key={i} className="h-5 w-5 text-gold fill-gold" />
                         ))}
                      </div>
-                     <p className="text-lg leading-relaxed text-cream/90 text-center italic mb-8">
+                     <p className="text-lg leading-relaxed text-foreground/90 text-center italic mb-8">
                         "{TESTIMONIALS[activeSlide].quote}"
                      </p>
                      <div className="flex items-center justify-center gap-4">
                         <img src={TESTIMONIALS[activeSlide].avatar} alt={TESTIMONIALS[activeSlide].name} className="h-12 w-12 rounded-full object-cover border-2 border-gold/30" />
                         <div>
                            <div className="font-bold text-white">{TESTIMONIALS[activeSlide].name}</div>
-                           <div className="text-xs text-cream/50">{TESTIMONIALS[activeSlide].role}</div>
+                           <div className="text-xs text-foreground/50">{TESTIMONIALS[activeSlide].role}</div>
                         </div>
                      </div>
                      <div className="flex justify-center gap-2 mt-8">
                         {TESTIMONIALS.map((_, i) => (
-                           <button key={i} onClick={() => goToSlide(i)} className={`h-2 rounded-full transition-all ${i === activeSlide ? "w-8 bg-gold" : "w-2 bg-white/20"}`} />
+                           <button key={i} onClick={() => goToSlide(i)} className={`h-2 rounded-full transition-all ${i === activeSlide ? "w-8 bg-gold" : "w-2 bg-white shadow-sm"}`} />
                         ))}
                      </div>
                   </div>

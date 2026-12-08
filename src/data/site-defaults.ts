@@ -21,6 +21,8 @@ export type SiteContent = {
   announcement: { enabled: boolean; text: string; linkLabel: string; linkHref: string };
   social: { facebook: string; instagram: string; youtube: string; email: string };
   giving: { stats: { to: number; suffix: string; label: string }[] };
+  /** All donations are handled on Zeffy. */
+  donate: { general: string; dinosaur: string };
 };
 
 const TIMELINE_DEFAULT: TimelineEntry[] = [
@@ -78,6 +80,9 @@ const TEAM_DEFAULT: TeamMember[] = [
   },
 ];
 
+export const ZEFFY_GENERAL = "https://www.zeffy.com/en-US/donation-form/support-one-mustard-seed?source=org-page";
+export const ZEFFY_DINOSAUR = "https://www.zeffy.com/en-US/donation-form/supporting-one-mustard-seeds-dinosaur-encounter-shows--2027?source=org-page";
+
 export const DEFAULT_CONTENT: SiteContent = {
   hero: {
     eyebrow: HERO_CONTENT.subtitle,
@@ -93,6 +98,7 @@ export const DEFAULT_CONTENT: SiteContent = {
   team: TEAM_DEFAULT,
   announcement: { enabled: false, text: "", linkLabel: "", linkHref: "" },
   social: { facebook: "", instagram: "", youtube: "", email: "" },
+  donate: { general: ZEFFY_GENERAL, dinosaur: ZEFFY_DINOSAUR },
   giving: {
     stats: [
       { to: 20, suffix: "+", label: "Original series" },

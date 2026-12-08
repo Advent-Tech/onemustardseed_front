@@ -19,6 +19,7 @@ export function mergeContent(s: Partial<SiteContent> | null): SiteContent {
     announcement: { ...DEFAULT_CONTENT.announcement, ...(s.announcement || {}) },
     social: { ...DEFAULT_CONTENT.social, ...(s.social || {}) },
     giving: { stats: pick(s.giving?.stats, DEFAULT_CONTENT.giving.stats) },
+    donate: { general: s.donate?.general?.trim() || DEFAULT_CONTENT.donate.general, dinosaur: s.donate?.dinosaur?.trim() || DEFAULT_CONTENT.donate.dinosaur },
   };
 }
 

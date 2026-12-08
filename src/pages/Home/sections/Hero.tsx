@@ -6,6 +6,10 @@ import { useSiteContent } from "@/lib/siteContent";
 import { SmartLink } from "@/components/oms/SmartLink";
 import heroImg from "@/assets/oms/hero-cover.webp";
 
+/** Header video supplied by the client. The poster shows instantly and is the fallback for reduced motion. */
+const HERO_VIDEO = "/media/home-hero.mp4";
+const HERO_POSTER = "/media/home-hero-poster.jpg";
+
 type LiveEvent = { id: string; name: string; location?: string };
 
 export function Hero() {
@@ -42,8 +46,11 @@ export function Hero() {
     return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, []);
 
-  const src = adminMedia ? mediaUrl(adminMedia) : heroImg;
+  const src = adminMedia ? mediaUrl(adminMedia) : HERO_VIDEO;
   const isVideo = /\.(mp4|webm|ogg)$/i.test(src);
+  const poster = adminMedia ? undefined : HERO_POSTER;
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => { setReduced(!!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches); }, []);
   const words = hero.title.split(" ");
   const mid = Math.ceil(words.length / 2);
   const lines = [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
@@ -54,7 +61,7 @@ export function Hero() {
     <section className="relative isolate flex min-h-[100svh] w-full items-end overflow-hidden pb-14 pt-32 sm:pb-20">
       <div ref={bg} className="absolute inset-0 -z-20 will-change-transform">
         {isVideo ? (
-          <video src={src} autoPlay loop muted playsInline className="h-full w-full object-cover" />
+          <video src={src} poster={poster} autoPlay={!reduced} loop muted playsInline preload="metadata" aria-hidden className="h-full w-full object-cover" />
         ) : (
           <img src={src} alt="A family watching the sun rise over a mountain lake" width={1672} height={941} fetchPriority="high" className="h-full w-full object-cover" />
         )}
@@ -67,7 +74,7 @@ export function Hero() {
         <div>
           <span className="eyebrow animate-fade-up">{hero.eyebrow}</span>
 
-          <h1 className="mt-6 font-display font-light leading-[0.9] tracking-[-0.03em] text-cream text-[clamp(2.9rem,8.4vw,8.6rem)]">
+          <h1 className="mt-6 font-display font-light leading-[0.9] tracking-[-0.03em] text-cream text-[clamp(2.6rem,6.6vw,6.6rem)]">
             <span className="block animate-fade-up whitespace-nowrap [animation-delay:120ms]">{lines[0]}</span>
             <span className="block animate-fade-up whitespace-nowrap [animation-delay:260ms]">
               {lead}

@@ -6,6 +6,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { ChipBar, VideoCard, VideoGridSkeleton, VIDEO_GRID } from "@/components/oms/cinema";
 import { Reveal } from "@/components/oms/Reveal";
 import logoImg from "@/assets/logo2/image3.png";
+import kidsBanner from "@/assets/oms/kids-banner.webp";
 import { mediaUrl, API_URL } from "@/lib/api";
 
 export const Route = createFileRoute("/kids/")({
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/kids/")({
 });
 
 const TOPICS = ["Kindness", "Courage", "Creation", "Worship", "Honesty", "Joy", "Peace", "Faith"];
-const FALLBACK_BANNER = "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&q=80&w=2000";
+const FALLBACK_BANNER = kidsBanner;
 
 function KidsLandingPage() {
   const [seriesList, setSeriesList] = useState<any[] | null>(null);
@@ -74,12 +75,12 @@ function KidsLandingPage() {
   ];
 
   return (
-    <div className="theme-cinema flex min-h-screen flex-col">
+    <div className="theme-sunny flex min-h-screen flex-col">
       <SiteHeader />
       <main className="flex-grow pt-20 sm:pt-24">
         {/* Channel header */}
         <div className="mx-auto max-w-[1700px] px-4 sm:px-6">
-          <div className="relative aspect-[16/7] overflow-hidden rounded-2xl bg-white/5 sm:aspect-[16/5]">
+          <div className="relative aspect-[16/7] overflow-hidden rounded-2xl bg-white shadow-sm sm:aspect-[16/5]">
             <img src={mediaUrl(banner)} alt="" className="h-full w-full object-cover" onError={(e) => { (e.target as HTMLImageElement).src = FALLBACK_BANNER; }} />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
           </div>
@@ -87,38 +88,39 @@ function KidsLandingPage() {
           <div className="mt-5 flex flex-wrap items-center gap-5">
             <img src={logoImg} alt="Kids Bible Flix logo" className="h-20 w-20 rounded-full bg-cream object-contain p-2 sm:h-28 sm:w-28" />
             <div className="min-w-0 flex-1">
-              <h1 className="font-display text-3xl font-semibold text-cream sm:text-4xl">Kids Bible Flix</h1>
-              <p className="mt-1 text-sm text-cream/60">
+              <h1 className="font-display text-3xl font-semibold text-forest-night sm:text-4xl">Kids Bible Flix</h1>
+              <p className="mt-1 text-sm text-foreground/60">
                 {seriesList ? `${seriesList.length} series` : "Loading…"} · Ad-free · Kid-safe
               </p>
-              <p className="mt-2 max-w-2xl text-sm text-cream/80">Bible stories, songs, and faith-filled videos made just for kids.</p>
+              <p className="mt-2 max-w-2xl text-sm text-foreground/80">Bible stories, songs, and faith-filled videos made just for kids.</p>
             </div>
             <div className="flex gap-3">
               <Link to="/kids/subscribe" className="btn-sheen rounded-full bg-cream px-6 py-3 text-sm font-bold text-black transition hover:scale-105 active:scale-95">Subscribe</Link>
-              <Link to="/kids/library" className="rounded-full bg-white/10 px-6 py-3 text-sm font-semibold text-cream transition hover:bg-white/20">Browse library</Link>
+              <Link to="/kids/library" className="rounded-full bg-white shadow-sm px-6 py-3 text-sm font-semibold text-forest-night transition hover:bg-white shadow-sm">Browse library</Link>
             </div>
           </div>
 
-          <nav aria-label="Kids Bible Flix sections" className="mt-4 flex gap-2 border-b border-white/10 text-sm font-semibold text-cream/60">
-            <span className="border-b-2 border-cream px-3 py-3 text-cream">Home</span>
-            <Link to="/kids/library" className="px-3 py-3 transition hover:text-cream">Library</Link>
-            <Link to="/kids/topics" className="px-3 py-3 transition hover:text-cream">Topics</Link>
-            <Link to="/kids/series" className="px-3 py-3 transition hover:text-cream">Series</Link>
+          <nav aria-label="Kids Bible Flix sections" className="mt-4 flex gap-2 border-b border-black/10 text-sm font-semibold text-foreground/60">
+            <span className="border-b-2 border-cream px-3 py-3 text-forest-night">Home</span>
+            <Link to="/kids/library" className="px-3 py-3 transition hover:text-forest-night">Library</Link>
+            <Link to="/kids/topics" className="px-3 py-3 transition hover:text-forest-night">Topics</Link>
+            <Link to="/kids/series" className="px-3 py-3 transition hover:text-forest-night">Series</Link>
           </nav>
 
-          <ChipBar chips={chips} active={topic} onChange={setTopic} label="Filter by topic" />
+          <ChipBar tone="kids" chips={chips} active={topic} onChange={setTopic} label="Filter by topic" />
 
           <section className="py-8" aria-live="polite">
             {seriesList === null ? (
               <VideoGridSkeleton />
             ) : visible.length === 0 ? (
-              <p className="rounded-2xl border border-dashed border-white/15 p-12 text-center text-cream/60">
+              <p className="rounded-2xl border border-dashed border-black/10 p-12 text-center text-foreground/60">
                 {topic === "All" ? "New videos are coming soon." : `No ${topic} videos yet — try another topic.`}
               </p>
             ) : (
               <div className={VIDEO_GRID}>
                 {visible.map((s, i) => (
                   <VideoCard
+                    tone="kids"
                     key={s._id || s.id}
                     index={i}
                     to="/kids/watch/$seriesId"
@@ -136,12 +138,12 @@ function KidsLandingPage() {
         </div>
 
         {/* Beyond the screen */}
-        <section className="border-t border-white/10 py-16">
+        <section className="border-t border-black/10 py-16">
           <div className="mx-auto grid max-w-[1200px] gap-10 px-4 sm:px-6 lg:grid-cols-2">
             <Reveal>
               <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.28em] text-gold"><BookOpen className="h-4 w-4" /> Beyond the screen</span>
-              <h2 className="mt-3 font-display text-4xl font-light text-cream">Printable guides & <span className="italic text-gold">family activities</span></h2>
-              <p className="mt-4 leading-relaxed text-cream/70">Every episode comes with teacher-vetted worksheets, memory verse coloring pages, and hands-on family connection prompts.</p>
+              <h2 className="mt-3 font-display text-4xl font-light text-forest-night">Printable guides & <span className="italic text-gold">family activities</span></h2>
+              <p className="mt-4 leading-relaxed text-foreground/70">Every episode comes with teacher-vetted worksheets, memory verse coloring pages, and hands-on family connection prompts.</p>
             </Reveal>
             <Reveal delay={100}>
               <ul className="grid gap-5 sm:grid-cols-2">
@@ -153,7 +155,7 @@ function KidsLandingPage() {
                 ].map(([t, d]) => (
                   <li key={t} className="flex gap-3">
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-                    <div><h3 className="text-sm font-bold text-cream">{t}</h3><p className="mt-1 text-xs leading-relaxed text-cream/60">{d}</p></div>
+                    <div><h3 className="text-sm font-bold text-forest-night">{t}</h3><p className="mt-1 text-xs leading-relaxed text-foreground/60">{d}</p></div>
                   </li>
                 ))}
               </ul>
@@ -162,17 +164,17 @@ function KidsLandingPage() {
         </section>
 
         {/* FAQ */}
-        <section className="border-t border-white/10 py-16">
+        <section className="border-t border-black/10 py-16">
           <div className="mx-auto max-w-3xl px-4 sm:px-6">
-            <h2 className="font-display text-3xl font-medium text-cream">Questions parents ask</h2>
-            <div className="mt-8 divide-y divide-white/10 rounded-2xl border border-white/10 bg-cinema-raise">
+            <h2 className="font-display text-3xl font-medium text-forest-night">Questions parents ask</h2>
+            <div className="mt-8 divide-y divide-white/10 rounded-2xl border border-black/10 bg-white">
               {FAQS.map((f) => (
                 <details key={f.q} className="group px-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-cream [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold text-forest-night [&::-webkit-details-marker]:hidden">
                     {f.q}
                     <ChevronDown className="h-4 w-4 shrink-0 transition group-open:rotate-180" />
                   </summary>
-                  <p className="pb-5 text-sm leading-relaxed text-cream/70">{f.a}</p>
+                  <p className="pb-5 text-sm leading-relaxed text-foreground/70">{f.a}</p>
                 </details>
               ))}
             </div>
@@ -182,10 +184,10 @@ function KidsLandingPage() {
         {/* Subscribe CTA */}
         <section className="px-4 pb-20 sm:px-6">
           <Reveal from="scale" className="mx-auto max-w-[1200px]">
-            <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-forest-deep to-black p-10 text-center sm:p-16">
+            <div className="rounded-3xl border border-black/10 bg-gradient-to-br from-[#ffd23f] to-[#ff9f1c] p-10 text-center sm:p-16">
               <ShieldCheck className="mx-auto h-9 w-9 text-gold" />
-              <h2 className="mt-4 font-display text-4xl font-light text-cream sm:text-5xl">Start your <span className="italic text-gold">7-day free trial</span></h2>
-              <p className="mx-auto mt-4 max-w-xl text-cream/70">Ad-free, kid-safe Bible videos for the whole family. Cancel any time.</p>
+              <h2 className="mt-4 font-display text-4xl font-light text-forest-night sm:text-5xl">Start your <span className="italic text-gold">7-day free trial</span></h2>
+              <p className="mx-auto mt-4 max-w-xl text-foreground/70">Ad-free, kid-safe Bible videos for the whole family. Cancel any time.</p>
               <Link to="/kids/subscribe" className="btn-sheen mt-8 inline-block rounded-full bg-gradient-gold px-10 py-4 text-sm font-bold uppercase tracking-widest text-gold-foreground shadow-glow transition hover:scale-105 active:scale-95">Subscribe now</Link>
             </div>
           </Reveal>

@@ -108,12 +108,12 @@ function PrayerCheckoutPage() {
   }
 
   return (
-    <div className="theme-cinema min-h-screen flex flex-col text-cream">
+    <div className="theme-fresh min-h-screen flex flex-col text-forest-night">
       <SiteHeader />
       <main className="flex-grow pt-32 pb-24 flex items-center justify-center px-6">
-        <div className="max-w-4xl w-full grid md:grid-cols-2 bg-card rounded-[3rem] border border-white/10 shadow-2xl overflow-hidden">
+        <div className="max-w-4xl w-full grid md:grid-cols-2 bg-card rounded-[3rem] border border-black/10 shadow-2xl overflow-hidden">
           {/* Left Column: Details */}
-          <div className="p-12 bg-forest-deep text-cream flex flex-col justify-between relative overflow-hidden">
+          <div className="p-12 bg-[#2fa84f] text-white flex flex-col justify-between relative overflow-hidden">
             <div className="absolute inset-0 opacity-10">
               {series.bannerImage && (
                 <img src={mediaUrl(series.bannerImage)} alt="" className="w-full h-full object-cover blur-sm" />
@@ -127,11 +127,11 @@ function PrayerCheckoutPage() {
               </div>
 
               <div className="space-y-4">
-                <p className="text-cream/70 text-sm leading-relaxed line-clamp-4">
+                <p className="text-foreground/70 text-sm leading-relaxed line-clamp-4">
                   {series.description || "Unlock all daily episodes, video materials, study guides, and companion resources for this season of prayer."}
                 </p>
 
-                <div className="space-y-2 pt-4 border-t border-white/10">
+                <div className="space-y-2 pt-4 border-t border-black/10">
                   <div className="flex items-center gap-3 text-sm">
                     <CheckCircle2 className="h-4 w-4 text-gold shrink-0" />
                     <span>Access to all {series.accessDays || 14} days of devotional video content</span>
@@ -148,8 +148,8 @@ function PrayerCheckoutPage() {
               </div>
             </div>
 
-            <div className="relative z-10 pt-8 mt-8 border-t border-white/10 flex items-baseline justify-between">
-              <span className="text-xs uppercase tracking-widest text-cream/50">One-Time Purchase</span>
+            <div className="relative z-10 pt-8 mt-8 border-t border-black/10 flex items-baseline justify-between">
+              <span className="text-xs uppercase tracking-widest text-foreground/50">One-Time Purchase</span>
               <span className="text-3xl font-bold text-gold">${series.price || 29}</span>
             </div>
           </div>
@@ -162,12 +162,12 @@ function PrayerCheckoutPage() {
                 <p className="text-muted-foreground text-sm">Complete your registration to unlock instant access.</p>
               </div>
 
-              <div className="p-6 rounded-2xl bg-background border border-white/10 space-y-4">
+              <div className="p-6 rounded-2xl bg-background border border-black/10 space-y-4">
                 <div className="flex justify-between text-sm">
                   <span className="font-medium">Registration Fee</span>
                   <span className="font-bold">${series.price || 29}.00</span>
                 </div>
-                <div className="flex justify-between text-sm pt-3 border-t border-white/10 font-bold text-lg">
+                <div className="flex justify-between text-sm pt-3 border-t border-black/10 font-bold text-lg">
                   <span>Total Due</span>
                   <span>${series.price || 29}.00</span>
                 </div>
@@ -177,7 +177,7 @@ function PrayerCheckoutPage() {
                 <Button
                   onClick={handleCheckout}
                   disabled={isProcessing}
-                  className="w-full h-14 bg-forest-deep hover:bg-forest text-cream font-bold uppercase tracking-widest text-sm rounded-2xl transition-all shadow-xl flex items-center justify-center gap-2"
+                  className="w-full h-14 bg-forest-deep hover:bg-forest text-forest-night font-bold uppercase tracking-widest text-sm rounded-2xl transition-all shadow-xl flex items-center justify-center gap-2"
                 >
                   {isProcessing ? "Redirecting..." : "Pay via Stripe"}
                   <ArrowRight className="h-4 w-4" />
