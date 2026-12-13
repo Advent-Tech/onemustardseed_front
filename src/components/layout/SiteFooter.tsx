@@ -85,7 +85,17 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-cream/10 pt-8 text-xs text-cream/55 sm:flex-row">
-          <span>© {new Date().getFullYear()} One Mustard Seed Ministries. All rights reserved.</span>
+          <div className="flex flex-col items-center gap-1.5 text-center sm:items-start sm:text-left">
+            <span>© {new Date().getFullYear()} One Mustard Seed Ministries. All rights reserved.</span>
+            <a
+              href="https://adventtech.ca"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-cream/40 transition hover:text-gold"
+            >
+              Designed &amp; Developed by <span className="font-medium">Advent Tech</span>
+            </a>
+          </div>
           <div className="flex gap-6">
             <a href="#" className="inline-block py-3 hover:text-gold">Privacy</a>
             <a href="#" className="inline-block py-3 hover:text-gold">Terms</a>
