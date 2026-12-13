@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { Search, FileText, Film, PlayCircle, Mic2, Download, ShoppingBag, Loader2, CornerDownLeft } from "lucide-react";
+import { Search, FileText, Film, PlayCircle, Mic2, Download, ShoppingBag, CornerDownLeft } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { API_URL } from "@/lib/api";
 
@@ -12,7 +12,6 @@ const PAGES: { title: string; to: string; words: string }[] = [
   { title: "Home", to: "/", words: "home start main" },
   { title: "Live Events & Tickets", to: "/events", words: "events tickets tour dinosaur encounter creation case live shows zeffy" },
   { title: "Kids Bible Flix", to: "/kids", words: "kids bible flix children videos shows watch subscribe" },
-  { title: "Video Library", to: "/videos", words: "video library videos watch teaching clips" },
   { title: "Movies", to: "/films", words: "movies films cinema screening church school host premiere partner" },
   { title: "Week of Prayer Online", to: "/prayer", words: "week of prayer school sessions devotional" },
   { title: "God’s Great Earth Podcast", to: "/podcast", words: "podcast listen episodes spotify apple gods great earth audio" },
@@ -61,33 +60,17 @@ export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChan
   const navigate = useNavigate();
   const [q, setQ] = useState("");
   const [catalog, setCatalog] = useState<Item[]>([]);
-  const [videos, setVideos] = useState<Item[]>([]);
-  const [busy, setBusy] = useState(false);
   const [active, setActive] = useState(0);
   const listRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => { if (open) { loadCatalog().then(setCatalog); setQ(""); setActive(0); } }, [open]);
 
-  // video library: server-side search (debounced)
-  useEffect(() => {
-    const term = q.trim();
-    if (term.length < 2) { setVideos([]); return; }
-    setBusy(true);
-    const t = setTimeout(async () => {
-      const d = await get(`/videos?search=${encodeURIComponent(term)}&limit=6`);
-      setVideos(arr(d).map((v: any) => ({ key: `v${v._id}`, group: "Videos", title: v.title, sub: [v.show, v.category].filter(Boolean).join(" · "), to: `/videos/${v._id}`, Icon: PlayCircle, hay: v.title })));
-      setBusy(false);
-    }, 300);
-    return () => clearTimeout(t);
-  }, [q]);
-
   const results = useMemo<Item[]>(() => {
     const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
     const pages: Item[] = PAGES.map((p) => ({ key: `pg${p.to}`, group: "Pages", title: p.title, to: p.to, Icon: FileText, hay: `${p.title} ${p.words}` }));
     if (!tokens.length) return pages.slice(0, 8);
-    const ranked = [...pages, ...catalog].map((i) => ({ i, s: score(i.hay, i.title, tokens) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 12).map((x) => x.i);
-    return [...ranked, ...videos.filter((v) => !ranked.some((r) => r.key === v.key))];
-  }, [q, catalog, videos]);
+    return [...pages, ...catalog].map((i) => ({ i, s: score(i.hay, i.title, tokens) })).filter((x) => x.s > 0).sort((a, b) => b.s - a.s).slice(0, 12).map((x) => x.i);
+  }, [q, catalog]);
 
   useEffect(() => { setActive(0); }, [q]);
   useEffect(() => { listRef.current?.querySelector<HTMLElement>(`[data-i="${active}"]`)?.scrollIntoView({ block: "nearest" }); }, [active]);
@@ -121,11 +104,11 @@ export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChan
             aria-controls="site-search-results"
             className="h-16 w-full bg-transparent text-lg text-foreground placeholder:text-muted-foreground focus:outline-none"
           />
-          {busy ? <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" aria-label="Searching" /> : <kbd className="hidden rounded-md border border-border px-2 py-1 text-[11px] text-muted-foreground sm:block">Esc</kbd>}
+          <kbd className="hidden rounded-md border border-border px-2 py-1 text-[11px] text-muted-foreground sm:block">Esc</kbd>
         </div>
 
         <div ref={listRef} id="site-search-results" role="listbox" aria-label="Results" className="max-h-[55vh] overflow-y-auto p-2">
-          {results.length === 0 && !busy && (
+          {results.length === 0 && (
             <p className="px-4 py-10 text-center text-muted-foreground">Nothing found for “{q}”. Try a shorter word, like “creation” or “prayer”.</p>
           )}
           {results.map((r, i) => {

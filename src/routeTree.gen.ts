@@ -26,7 +26,6 @@ import { Route as BooksRouteImport } from './routes/books'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as VideosIndexRouteImport } from './routes/videos/index'
 import { Route as SupportIndexRouteImport } from './routes/support/index'
 import { Route as ShopIndexRouteImport } from './routes/shop/index'
 import { Route as ResourcesIndexRouteImport } from './routes/resources/index'
@@ -40,7 +39,6 @@ import { Route as ContactIndexRouteImport } from './routes/contact/index'
 import { Route as BooksIndexRouteImport } from './routes/books/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as AboutIndexRouteImport } from './routes/about/index'
-import { Route as VideosVideoIdRouteImport } from './routes/videos/$videoId'
 import { Route as ShopProductIdRouteImport } from './routes/shop/$productId'
 import { Route as ResourcesResourceIdRouteImport } from './routes/resources/$resourceId'
 import { Route as PrayerVideoRouteImport } from './routes/prayer/video'
@@ -168,11 +166,6 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const VideosIndexRoute = VideosIndexRouteImport.update({
-  id: '/videos/',
-  path: '/videos/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SupportIndexRoute = SupportIndexRouteImport.update({
   id: '/support/',
   path: '/support/',
@@ -237,11 +230,6 @@ const AboutIndexRoute = AboutIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => AboutRoute,
-} as any)
-const VideosVideoIdRoute = VideosVideoIdRouteImport.update({
-  id: '/videos/$videoId',
-  path: '/videos/$videoId',
-  getParentRoute: () => rootRouteImport,
 } as any)
 const ShopProductIdRoute = ShopProductIdRouteImport.update({
   id: '/$productId',
@@ -502,7 +490,6 @@ export interface FileRoutesByFullPath {
   '/prayer/video': typeof PrayerVideoRoute
   '/resources/$resourceId': typeof ResourcesResourceIdRoute
   '/shop/$productId': typeof ShopProductIdRoute
-  '/videos/$videoId': typeof VideosVideoIdRoute
   '/about/': typeof AboutIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/books/': typeof BooksIndexRoute
@@ -516,7 +503,6 @@ export interface FileRoutesByFullPath {
   '/resources/': typeof ResourcesIndexRoute
   '/shop/': typeof ShopIndexRoute
   '/support/': typeof SupportIndexRoute
-  '/videos/': typeof VideosIndexRoute
   '/admin/kids-series/$seriesId': typeof AdminKidsSeriesSeriesIdRoute
   '/admin/podcast-season/$seasonId': typeof AdminPodcastSeasonSeasonIdRoute
   '/admin/prayer-season/$seasonId': typeof AdminPrayerSeasonSeasonIdRoute
@@ -568,7 +554,6 @@ export interface FileRoutesByTo {
   '/prayer/video': typeof PrayerVideoRoute
   '/resources/$resourceId': typeof ResourcesResourceIdRoute
   '/shop/$productId': typeof ShopProductIdRoute
-  '/videos/$videoId': typeof VideosVideoIdRoute
   '/about': typeof AboutIndexRoute
   '/admin': typeof AdminIndexRoute
   '/books': typeof BooksIndexRoute
@@ -582,7 +567,6 @@ export interface FileRoutesByTo {
   '/resources': typeof ResourcesIndexRoute
   '/shop': typeof ShopIndexRoute
   '/support': typeof SupportIndexRoute
-  '/videos': typeof VideosIndexRoute
   '/admin/kids-series/$seriesId': typeof AdminKidsSeriesSeriesIdRoute
   '/admin/podcast-season/$seasonId': typeof AdminPodcastSeasonSeasonIdRoute
   '/admin/prayer-season/$seasonId': typeof AdminPrayerSeasonSeasonIdRoute
@@ -644,7 +628,6 @@ export interface FileRoutesById {
   '/prayer/video': typeof PrayerVideoRoute
   '/resources/$resourceId': typeof ResourcesResourceIdRoute
   '/shop/$productId': typeof ShopProductIdRoute
-  '/videos/$videoId': typeof VideosVideoIdRoute
   '/about/': typeof AboutIndexRoute
   '/admin/': typeof AdminIndexRoute
   '/books/': typeof BooksIndexRoute
@@ -658,7 +641,6 @@ export interface FileRoutesById {
   '/resources/': typeof ResourcesIndexRoute
   '/shop/': typeof ShopIndexRoute
   '/support/': typeof SupportIndexRoute
-  '/videos/': typeof VideosIndexRoute
   '/admin/kids-series/$seriesId': typeof AdminKidsSeriesSeriesIdRoute
   '/admin/podcast-season/$seasonId': typeof AdminPodcastSeasonSeasonIdRoute
   '/admin/prayer-season/$seasonId': typeof AdminPrayerSeasonSeasonIdRoute
@@ -721,7 +703,6 @@ export interface FileRouteTypes {
     | '/prayer/video'
     | '/resources/$resourceId'
     | '/shop/$productId'
-    | '/videos/$videoId'
     | '/about/'
     | '/admin/'
     | '/books/'
@@ -735,7 +716,6 @@ export interface FileRouteTypes {
     | '/resources/'
     | '/shop/'
     | '/support/'
-    | '/videos/'
     | '/admin/kids-series/$seriesId'
     | '/admin/podcast-season/$seasonId'
     | '/admin/prayer-season/$seasonId'
@@ -787,7 +767,6 @@ export interface FileRouteTypes {
     | '/prayer/video'
     | '/resources/$resourceId'
     | '/shop/$productId'
-    | '/videos/$videoId'
     | '/about'
     | '/admin'
     | '/books'
@@ -801,7 +780,6 @@ export interface FileRouteTypes {
     | '/resources'
     | '/shop'
     | '/support'
-    | '/videos'
     | '/admin/kids-series/$seriesId'
     | '/admin/podcast-season/$seasonId'
     | '/admin/prayer-season/$seasonId'
@@ -862,7 +840,6 @@ export interface FileRouteTypes {
     | '/prayer/video'
     | '/resources/$resourceId'
     | '/shop/$productId'
-    | '/videos/$videoId'
     | '/about/'
     | '/admin/'
     | '/books/'
@@ -876,7 +853,6 @@ export interface FileRouteTypes {
     | '/resources/'
     | '/shop/'
     | '/support/'
-    | '/videos/'
     | '/admin/kids-series/$seriesId'
     | '/admin/podcast-season/$seasonId'
     | '/admin/prayer-season/$seasonId'
@@ -911,12 +887,10 @@ export interface RootRouteChildren {
   KidsTopicsRoute: typeof KidsTopicsRoute
   NewsletterIdRoute: typeof NewsletterIdRoute
   PaymentSuccessRoute: typeof PaymentSuccessRoute
-  VideosVideoIdRoute: typeof VideosVideoIdRoute
   ContactIndexRoute: typeof ContactIndexRoute
   KidsIndexRoute: typeof KidsIndexRoute
   NewsletterIndexRoute: typeof NewsletterIndexRoute
   SupportIndexRoute: typeof SupportIndexRoute
-  VideosIndexRoute: typeof VideosIndexRoute
   KidsWatchSeriesIdRoute: typeof KidsWatchSeriesIdRoute
   ApiResourcesFilesFileIdRoute: typeof ApiResourcesFilesFileIdRoute
   ApiUploadFileFilenameRoute: typeof ApiUploadFileFilenameRoute
@@ -1043,13 +1017,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/videos/': {
-      id: '/videos/'
-      path: '/videos'
-      fullPath: '/videos/'
-      preLoaderRoute: typeof VideosIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/support/': {
       id: '/support/'
       path: '/support'
@@ -1140,13 +1107,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/about/'
       preLoaderRoute: typeof AboutIndexRouteImport
       parentRoute: typeof AboutRoute
-    }
-    '/videos/$videoId': {
-      id: '/videos/$videoId'
-      path: '/videos/$videoId'
-      fullPath: '/videos/$videoId'
-      preLoaderRoute: typeof VideosVideoIdRouteImport
-      parentRoute: typeof rootRouteImport
     }
     '/shop/$productId': {
       id: '/shop/$productId'
@@ -1620,12 +1580,10 @@ const rootRouteChildren: RootRouteChildren = {
   KidsTopicsRoute: KidsTopicsRoute,
   NewsletterIdRoute: NewsletterIdRoute,
   PaymentSuccessRoute: PaymentSuccessRoute,
-  VideosVideoIdRoute: VideosVideoIdRoute,
   ContactIndexRoute: ContactIndexRoute,
   KidsIndexRoute: KidsIndexRoute,
   NewsletterIndexRoute: NewsletterIndexRoute,
   SupportIndexRoute: SupportIndexRoute,
-  VideosIndexRoute: VideosIndexRoute,
   KidsWatchSeriesIdRoute: KidsWatchSeriesIdRoute,
   ApiResourcesFilesFileIdRoute: ApiResourcesFilesFileIdRoute,
   ApiUploadFileFilenameRoute: ApiUploadFileFilenameRoute,

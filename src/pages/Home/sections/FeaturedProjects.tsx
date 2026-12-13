@@ -59,7 +59,8 @@ export function FeaturedProjects() {
                   loading="lazy"
                   width={900}
                   height={1125}
-                  className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.07] ${/newsletter/i.test(p.title) ? "object-top" : ""}`}
+                  style={p.imgPosition ? { objectPosition: p.imgPosition } : undefined}
+                className={`absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.07] ${!p.imgPosition && /newsletter/i.test(p.title) ? "object-top" : ""}`}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-forest-night via-forest-night/70 to-transparent" />
 

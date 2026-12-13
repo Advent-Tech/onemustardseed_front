@@ -48,40 +48,32 @@ function ShopLandingPage() {
     <div className="bg-background min-h-screen flex flex-col">
       <SiteHeader />
       <main className="flex-grow pt-24">
-        {/* Store Hero */}
-        <section className="relative py-28 overflow-hidden bg-[#050704] text-cream">
-          <div className="absolute inset-0 z-0 bg-[#050704]">
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="w-full h-full object-cover opacity-60 scale-105 transition-opacity duration-1000"
-            >
-              <source
-                src="https://vjs.zencdn.net/v/oceans.mp4"
-                type="video/mp4"
-              />
-            </video>
-            <div className="absolute inset-0 bg-gradient-to-b from-[#050704]/30 via-transparent to-[#050704]/90" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#050704]/30 via-transparent to-[#050704]/30" />
+        {/* Hero: a premium, gold-lit "boutique" feel — forest-night with light beams, no more generic stock footage */}
+        <section className="aura relative isolate overflow-hidden bg-forest-night py-28 text-cream">
+          {/* Soft gold spotlights standing in for shop-window lighting */}
+          <div aria-hidden className="absolute left-[12%] top-0 h-[36rem] w-40 -rotate-6 bg-gradient-to-b from-gold/25 via-gold/5 to-transparent blur-2xl" />
+          <div aria-hidden className="absolute right-[18%] top-0 h-[30rem] w-32 rotate-6 bg-gradient-to-b from-gold/20 via-gold/5 to-transparent blur-2xl" />
+          <div aria-hidden className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-forest-night to-transparent" />
+          {/* A faint row of shelf-like product glyphs */}
+          <div aria-hidden className="absolute inset-x-0 bottom-10 flex justify-center gap-10 opacity-[0.07] sm:gap-16">
+            {[Book, Shirt, Tag, ShoppingBag, Book, Shirt].map((Icon, i) => (
+              <Icon key={i} className="h-16 w-16 text-cream sm:h-24 sm:w-24" />
+            ))}
           </div>
 
-          <div className="relative mx-auto max-w-7xl px-6 flex flex-col items-center text-center z-10">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.01] border border-white/10 text-[10px] font-bold tracking-[0.3em] text-gold uppercase backdrop-blur-sm mb-8 animate-fade-up">
-              <ShoppingBag className="w-3 h-3" /> Supporting the Mission
-            </div>
+          <div className="relative mx-auto flex max-w-7xl flex-col items-center px-6 text-center">
+            <span className="eyebrow"><ShoppingBag className="h-3.5 w-3.5" /> Supporting the Mission</span>
 
-            <h1 className="font-display text-6xl sm:text-8xl font-medium tracking-tight animate-fade-up [animation-delay:100ms]">
+            <h1 className="mt-6 font-display text-6xl font-light tracking-tight sm:text-8xl">
               The OMS <span className="italic text-gold">Store</span>
             </h1>
 
-            <p className="mt-8 mx-auto max-w-2xl text-lg sm:text-xl text-cream/70 font-light leading-relaxed animate-fade-up [animation-delay:200ms]">
+            <p className="mx-auto mt-8 max-w-2xl text-lg font-light leading-relaxed text-cream/70 sm:text-xl">
               Discover our curated collections on Amazon and Etsy. Every purchase helps us create more faith-building content for the next generation.
             </p>
 
-            <div className="mt-12 w-full max-w-xl animate-fade-up [animation-delay:300ms]">
-              <div className="relative flex items-center rounded-2xl bg-white/[0.01] border border-white/10 p-1.5 backdrop-blur-md focus-within:ring-2 focus-within:ring-gold/30 transition-all">
+            <div className="mt-12 w-full max-w-xl">
+              <div className="relative flex items-center rounded-2xl border border-white/10 bg-white/[0.04] p-1.5 backdrop-blur-md transition-all focus-within:ring-2 focus-within:ring-gold/30">
                 <Search className="ml-4 h-5 w-5 text-cream/30" />
                 <input
                   type="text"
@@ -94,6 +86,8 @@ function ShopLandingPage() {
             </div>
           </div>
         </section>
+
+        
 
         {/* Categories Bar */}
         <section className="sticky top-24 z-40 bg-background/80 backdrop-blur-md border-b border-border py-4">

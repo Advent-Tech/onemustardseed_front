@@ -1,5 +1,6 @@
 import imgKidsFlix from "@/assets/oms/card-kidsbibleflix.webp";
 import imgNewsletter from "@/assets/oms/card-newsletter.webp";
+import imgMysteriousNote from "@/assets/oms/poster-mysterious-note.webp";
 import imgGge from "@/assets/oms/card-gge.webp";
 import imgLive from "@/assets/oms/card-live-shows.webp";
 import imgAbout from "@/assets/oms/card-about.webp";
@@ -19,6 +20,7 @@ export const FEATURED_PROJECTS = [
   {
     id: "kids-flix",
     img: imgKidsFlix,
+    imgPosition: "center 18%", // keeps the full KBF logo on the TV in frame
     tag: "Watch",
     title: "Kids Bible Flix",
     desc: "Bible stories, songs, and faith-filled videos made just for kids.",
@@ -36,7 +38,8 @@ export const FEATURED_PROJECTS = [
   },
   {
     id: "movies",
-    img: "/media/movies-hero-poster.jpg",
+    img: imgMysteriousNote,
+    imgPosition: "center 22%", // keeps the title + kids' faces in frame on "The Mysterious Note" poster
     tag: "Watch",
     title: "Movies",
     desc: "Original films and documentaries that bring Scripture and creation to life.",

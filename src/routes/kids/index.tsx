@@ -36,11 +36,10 @@ function KidsLandingPage() {
       } catch {
         setSeriesList([]);
       }
-      try {
-        const r = await fetch(`${API_URL}/kids/settings`);
-        const d = await r.json();
-        if (d?.value) setBanner(d.value);
-      } catch {}
+      // NOTE: the /kids/settings banner override was intentionally removed here. That old Setting
+      // still held a stock photo (showing a car) from before this redesign, which replaced the client's
+      // new banner a couple of seconds after the page loaded. The new banner (kids-banner.webp) is now
+      // the fixed default; to change it, replace that file directly.
     })();
   }, []);
 

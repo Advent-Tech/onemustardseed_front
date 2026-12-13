@@ -19,15 +19,12 @@ function FilmsLandingPage() {
   const [films, setFilms] = useState<any[]>([]);
   const [sliders, setSliders] = useState<any[]>([]);
   const [activeFilter, setActiveFilter] = useState("All");
-  const [isMuted, setIsMuted] = useState(true);
+  // Hero videos are always muted (required for autoplay in every browser); the old mute toggle is removed per client feedback.
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, duration: 30 });
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
   const [filmsHeroVimeo, setFilmsHeroVimeo] = useState("/media/movies-hero.mp4");
   const [filmsHeroTitle, setFilmsHeroTitle] = useState("Explore the official library of original productions. High-definition documentaries and films exploring the design, majesty, and theological depth of God’s great creation.");
 
-  const toggleMute = () => {
-    setIsMuted(!isMuted);
-  };
 
   const scrollPrev = useCallback(() => {
     if (emblaApi) emblaApi.scrollPrev();
@@ -70,7 +67,10 @@ function FilmsLandingPage() {
       .then(res => res.json())
       .then(data => {
         if (data && data.success && data.data) {
-          if (data.data.films_hero_vimeo) setFilmsHeroVimeo(data.data.films_hero_vimeo);
+          // NOTE: films_hero_vimeo is intentionally no longer applied here. This old Setting still held a
+          // reference to a previous promo video in the client's database, which caused the hero to flash
+          // to that old video a moment after the page loaded. The new client-supplied video is now the
+          // fixed default; to change it, replace public/media/movies-hero.mp4 (and its poster) directly.
           if (data.data.films_hero_title) setFilmsHeroTitle(data.data.films_hero_title);
         }
       })
@@ -102,7 +102,7 @@ function FilmsLandingPage() {
                     {React.createElement(ReactPlayer as any, {
                       url: slide.backgroundVideoUrl,
                       playing: true,
-                      muted: isMuted,
+                      muted: true,
                       loop: true,
                       width: "100%",
                       height: "100%",
@@ -161,14 +161,13 @@ function FilmsLandingPage() {
                           src={filmsHeroVimeo}
                           autoPlay
                           loop
-                          muted={isMuted}
+                          muted
                           playsInline
                           className="absolute top-1/2 left-1/2 w-[100vw] h-[56.25vw] min-h-[100vh] min-w-[177.77vh] -translate-x-1/2 -translate-y-1/2 object-cover pointer-events-none"
                         />
                       ) : (
                         <iframe
-                          key={isMuted ? 'muted' : 'unmuted'}
-                          src={`https://player.vimeo.com/video/${filmsHeroVimeo.match(/vimeo\.com\/(\d+)/i)?.[1] || '1209490802'}?autoplay=1&loop=1&byline=0&title=0&muted=${isMuted ? 1 : 0}&controls=0&autopause=0`}
+                          src={`https://player.vimeo.com/video/${filmsHeroVimeo.match(/vimeo\.com\/(\d+)/i)?.[1] || '1209490802'}?autoplay=1&loop=1&byline=0&title=0&muted=1&controls=0&autopause=0`}
                           className="absolute top-1/2 left-1/2 w-[100vw] h-[56.25vw] min-h-[100vh] min-w-[177.77vh] -translate-x-1/2 -translate-y-1/2 pointer-events-none"
                           frameBorder="0"
                           allow="autoplay; fullscreen"
@@ -197,27 +196,6 @@ function FilmsLandingPage() {
             </div>
           </div>
 
-          {/* Sound Controls (Overlay) */}
-          <div className="absolute bottom-12 right-12 z-20 flex items-center gap-4">
-            <button
-              onClick={toggleMute}
-              className="h-12 w-12 rounded-full bg-black/40 backdrop-blur border border-white/15 text-cream flex items-center justify-center hover:bg-black/60 hover:scale-105 active:scale-95 transition-all shadow-lg"
-              title={isMuted ? "Unmute sound" : "Mute sound"}
-            >
-              {isMuted ? (
-                <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24">
-                  <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM19 12c0 3.28-2.02 6.07-5 7.22v2.06c4.13-1.24 7.2-5.07 7.2-9.28 0-4.21-3.07-8.04-7.2-9.28v2.06c2.98 1.15 5 3.94 5 7.22zM5.88 12L10 16.12v-8.24L5.88 12zM3 9v6h4l5 5V4L7 9H3z" />
-                </svg>
-              ) : (
-                <svg className="h-5 w-5 fill-current" viewBox="0 0 24 24">
-                  <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
-                </svg>
-              )}
-            </button>
-            <span className="text-[10px] font-bold text-cream/40 uppercase tracking-widest hidden sm:inline-block">
-              {isMuted ? "Audio Muted" : "Audio Active"}
-            </span>
-          </div>
         </section>
 
         <HostMovieNight />

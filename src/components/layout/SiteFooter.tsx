@@ -5,7 +5,7 @@ import { useSiteContent } from "@/lib/siteContent";
 import logoImg from "@/assets/one_mustard_seed_logo_transparent_highres.png";
 
 const COLS = [
-  { title: "Watch", items: [{label: "Movies", to: "/films"}, {label: "Kids Bible Flix", to: "/kids"}, {label: "Video Library", to: "/videos"}, {label: "Week of Prayer Online", to: "/prayer"}] },
+  { title: "Watch", items: [{label: "Movies", to: "/films"}, {label: "Kids Bible Flix", to: "/kids"}, {label: "Week of Prayer Online", to: "/prayer"}] },
   { title: "Listen", items: [{label: "Podcast", to: "/podcast"}, {label: "Music", to: "/music"}] },
   { title: "Engage", items: [{label: "Events", to: "/events"}, {label: "Newsletter", to: "/newsletter"}, {label: "Store", to: "/shop"}, {label: "Support", to: "/support"}] },
   { title: "About", items: [{label: "Mission", to: "/mission"}, {label: "Team", to: "/team"}, {label: "Contact", to: "/contact"}] },

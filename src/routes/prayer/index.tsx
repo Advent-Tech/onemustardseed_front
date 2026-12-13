@@ -104,9 +104,8 @@ function PrayerLandingPage() {
               <p>We know how challenging it can be to find speakers and programs that truly connect with young people. That’s why Week of Prayer Online offers schools an accessible resource for exciting, Christ-centered presentations that capture students’ attention, inspire curiosity, and encourage them to grow in their relationship with God.</p>
               <p>Whether you’re planning your school’s annual Week of Prayer or looking for something special to enrich your spiritual programming, our goal is simple: make it easier for schools to share God’s love in a way students will remember long after the week is over.</p>
               <p className="rounded-2xl bg-[#eaf7df] p-5 text-center font-display text-2xl font-extrabold text-[#1c7a3a]">Make your next Week of Prayer one your students won’t forget!</p>
-              <div className="flex flex-wrap justify-center gap-4 pt-2">
+              <div className="flex justify-center pt-2">
                 <a href="#series" className="cta bg-[#2fa84f] text-white">See the series <span className="cta-dot bg-white/25 text-white"><ArrowRight className="h-5 w-5" /></span></a>
-                <Link to="/contact" className="cta bg-white text-forest-night ring-1 ring-black/10">Ask about your school <span className="cta-dot bg-[#2fa84f] text-white"><ArrowRight className="h-5 w-5" /></span></Link>
               </div>
             </div>
           </div>

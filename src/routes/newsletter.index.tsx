@@ -1,11 +1,10 @@
 import { API_URL, mediaUrl } from "../lib/api";
-import teamHeader from "@/assets/oms/team-header.webp";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { useState, useEffect } from "react";
 import {
-  Calendar, Search, Archive, ArrowRight, FileText, Play, ExternalLink
+  Calendar, Search, Archive, ArrowRight
 } from "lucide-react";
 import { Button } from "../components/ui/button";
 import { Badge } from "../components/ui/badge";
@@ -58,40 +57,30 @@ function NewsletterPage() {
     <div className="bg-background min-h-screen">
       <SiteHeader />
 
-      {/* Cinematic Hero */}
-      <section className="min-h-[650px] flex flex-col justify-end bg-[#050704] text-cream relative overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <video autoPlay loop muted playsInline
-            className="w-full h-full object-cover opacity-50 scale-105">
-            <source src="https://vjs.zencdn.net/v/oceans.mp4" type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 bg-gradient-to-b from-[#050704]/40 via-transparent to-[#050704]/90" />
-        </div>
-        <div className="container px-6 mx-auto relative z-10 pt-36 pb-24">
-          <div className="max-w-2xl animate-fade-up">
-            <div className="inline-flex items-center gap-2 bg-gold/10 backdrop-blur border border-gold/20 px-3.5 py-1.5 rounded-full animate-fade-in mb-6">
-              <FileText className="h-4 w-4 text-gold" />
-              <span className="text-[10px] font-bold uppercase tracking-widest text-gold"> OMS Newsletter</span>
-            </div>
-            <img 
-              src={logoImg} 
-              alt="OMS Newsletter" 
-              className="w-auto h-24 md:h-32 lg:h-40 object-contain drop-shadow-2xl hover:bg-card rounded-3xl p-4 transition-all duration-300 mb-6" 
-            />
-            <p className="text-base sm:text-lg text-cream/80 leading-relaxed max-w-xl">
-              Immersive storytelling, ministry milestones, and behind-the-scenes glimpses
-              from the heart of One Mustard Seed.
-            </p>
+      {/* Hero: a warm "letter from the ministry" feel — parchment tones, a wax-seal badge, a drifting envelope motif */}
+      <section className="theme-light relative isolate overflow-hidden bg-[#edf5e1] pb-24 pt-40 sm:pb-32 sm:pt-52">
+        <div aria-hidden className="absolute -right-24 -top-28 h-[30rem] w-[30rem] rounded-full bg-[#dcebc4]" />
+        <div aria-hidden className="absolute -bottom-32 -left-20 h-[22rem] w-[22rem] rounded-full bg-white/70" />
+        {/* Faint drifting envelope + paper-plane shapes, matching the Equalizer/FloatingNotes pattern used on Music/Podcast */}
+        <svg aria-hidden className="pointer-events-none absolute right-[6%] top-[22%] h-20 w-20 text-gold/25 sm:h-28 sm:w-28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1">
+          <path d="M2 6l10 7 10-7M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" />
+        </svg>
+        <svg aria-hidden className="pointer-events-none absolute left-[8%] bottom-[14%] h-14 w-14 -rotate-12 text-[#8cb43c]/30 sm:h-20 sm:w-20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 2 11 13M22 2 15 22l-4-9-9-4 20-7z" /></svg>
+
+        <div className="relative mx-auto max-w-[1100px] px-6 text-center sm:px-10">
+          <span className="eyebrow mx-auto">From the heart of One Mustard Seed</span>
+
+          {/* Wax-seal badge carrying the logo, in place of the old oversized logo lockup */}
+          <div className="mx-auto mt-8 grid h-28 w-28 place-items-center rounded-full bg-white shadow-[0_24px_48px_-24px_rgba(40,80,40,0.45)] ring-8 ring-[#dcebc4] sm:h-32 sm:w-32">
+            <img src={logoImg} alt="One Mustard Seed Newsletter" className="h-16 w-16 object-contain sm:h-20 sm:w-20" />
           </div>
-        </div>
-        {/* Wave */}
-        <div className="absolute bottom-[-1px] left-0 w-full overflow-hidden leading-[0] z-20">
-          <svg viewBox="0 0 1200 120" preserveAspectRatio="none"
-            className="relative block h-[50px] sm:h-[70px] w-full"
-            style={{ transform: "rotate(180deg)" }}>
-            <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z"
-              fill="var(--color-background)" />
-          </svg>
+
+          <h1 className="mt-7 font-display text-[clamp(2.6rem,7vw,5.5rem)] font-extrabold leading-[1.02] text-forest-night">
+            The One Mustard Seed <span className="text-gold">Newsletter</span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-foreground/80">
+            Immersive storytelling, ministry milestones, and behind-the-scenes glimpses from the heart of One Mustard Seed — straight to your inbox.
+          </p>
         </div>
       </section>
 

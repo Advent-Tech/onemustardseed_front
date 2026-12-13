@@ -9,7 +9,7 @@ import { FEATURED_PROJECTS, HERO_CONTENT } from "./home-data";
  * Everything an editor can change from Admin → Site Content.
  * These defaults are what the site shows until something is saved there.
  */
-export type ProjectCard = { id: string; img: string; tag: string; title: string; desc: string; cta: string; to: string };
+export type ProjectCard = { id: string; img: string; imgPosition?: string; tag: string; title: string; desc: string; cta: string; to: string };
 export type TimelineEntry = { year: string; title: string; body: string; current?: boolean };
 export type TeamMember = { name: string; role: string; tagline: string; bio: string; img: string; email: string };
 
@@ -93,7 +93,7 @@ export const DEFAULT_CONTENT: SiteContent = {
     secondaryLabel: HERO_CONTENT.secondaryCTA.label,
     secondaryHref: HERO_CONTENT.secondaryCTA.href,
   },
-  projects: FEATURED_PROJECTS.map((p) => ({ id: p.id, img: p.img, tag: p.tag, title: p.title, desc: p.desc, cta: p.cta, to: p.to })),
+  projects: FEATURED_PROJECTS.map((p) => ({ id: p.id, img: p.img, imgPosition: (p as any).imgPosition, tag: p.tag, title: p.title, desc: p.desc, cta: p.cta, to: p.to })),
   timeline: TIMELINE_DEFAULT,
   team: TEAM_DEFAULT,
   announcement: { enabled: false, text: "", linkLabel: "", linkHref: "" },

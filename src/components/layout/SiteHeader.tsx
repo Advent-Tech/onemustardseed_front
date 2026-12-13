@@ -11,7 +11,6 @@ const NAV_GROUPS = [
     links: [
       { label: "Movies", href: "/films" },
       { label: "KidsBibleFlix", href: "/kids" },
-      { label: "Video Library", href: "/videos" },
       { label: "Week of Prayer Online", href: "/prayer" },
     ]
   },
